@@ -16,6 +16,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://decarbonmine.com/atlas.html</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://decarbonmine.com/contato.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
