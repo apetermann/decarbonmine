@@ -14,6 +14,7 @@ atlas/projetos.json   Dados do Atlas, atualizados pela rotina diária
 atlas/projetos.en.json  Traduções dos projetos para o inglês
 atlas/mapa.json       Contornos dos países (Natural Earth, domínio público)
 atlas/<id>.html       Uma página por projeto (gerada, não editar à mão)
+atlas/mapas/          Mapa do local de cada projeto, usado quando não há foto (gerado)
 atlas/img/            Imagem de compartilhamento de cada projeto (gerada)
 tools/gerar_atlas.py  Gera as páginas, o sitemap, o mapa da home e a versão dos arquivos
 contato.html          Contato — formulário funcional

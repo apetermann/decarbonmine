@@ -229,7 +229,8 @@
   "investimento": "~€87.7 million, with €15 million from Portugal's PRR",
   "capacidade": "Upgraded Kiln 7, efficient vertical mill, new clinker cooler; −16 GWh/year and thermal substitution expected to rise from 50% to 80%; estimated potential, projected, not measured",
   "transferibilidade": "Retrofit of an existing kiln with no new plant or CO2 network; depends on licensed co-processable waste and capital for modernisation.",
-  "fonte": "CIMPOR, completion of investments in Alhandra and Souselas (Alhandra: €87.7 million, −16 GWh/year, potential of ~190,000 tCO2/year)"
+  "fonte": "CIMPOR, completion of investments in Alhandra and Souselas (Alhandra: €87.7 million, −16 GWh/year, potential of ~190,000 tCO2/year)",
+  "legenda": "Cimpor's plant in Alhandra"
  },
  "basf-ludwigshafen": {
   "base": "82ceac7a",

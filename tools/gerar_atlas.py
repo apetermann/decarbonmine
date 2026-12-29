@@ -1,6 +1,6 @@
 """Gera o que depende de atlas/projetos.json. Rodar na raiz do site, sempre que os dados mudarem:
 
-    python tools/gerar_atlas.py             páginas, sitemap, mapa da home e versão dos arquivos
+    python tools/gerar_atlas.py             páginas, mapas, sitemap e versão dos arquivos
     python tools/gerar_atlas.py --imagens   também a imagem de compartilhamento de cada projeto
                                             (precisa de Chrome ou Edge e de Pillow)
 
@@ -10,6 +10,7 @@ tradução deixa de valer e o script avisa; --bases mostra o novo valor de "base
 import hashlib
 import html
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -130,7 +131,7 @@ def page(p, t, others, parts):
     facts.append(("sources", "".join(both(a, b, "a", f' href="{link(u)}" target="_blank" rel="noopener"') for a, b, u in src)))
     rows = "\n".join(f"            <div>{label(k, 'dt')}<dd>{v}</dd></div>" for k, v in facts)
     cards = "\n".join(
-        f'          <article class="atlas-card"><div class="atlas-media" data-art="{o["alavanca"]}"></div><div class="atlas-card__body">{tag(o)}'
+        f'          <article class="atlas-card"><div class="atlas-media">{local_map(o)}</div><div class="atlas-card__body">{tag(o)}'
         f'<h3>{both(o["titulo"], ot and ot["titulo"], "a", chr(32) + "href=" + chr(34) + o["id"] + ".html" + chr(34))}</h3>{place(o, ot)}{number(o)}</div></article>'
         for o, ot in others)
     return f'''<!DOCTYPE html>
@@ -171,7 +172,7 @@ def page(p, t, others, parts):
     <section class="section">
       <div class="container projeto" id="atlasPagina" data-id="{p["id"]}" data-foto="{html.escape(photo.get("commons", ""), quote=True)}" data-legenda="{e(legend)}">
         <div>
-          <div class="atlas-media" data-art="{p["alavanca"]}"{' data-photo="' + p["id"] + '"' if photo else ""}></div>
+          <div class="atlas-media"{' data-photo="' + p["id"] + '"' if photo else ""}>{local_map(p)}</div>
           <p class="atlas-photo-credit"></p>
           <dl class="atlas-facts">
 {rows}
@@ -208,10 +209,89 @@ def page(p, t, others, parts):
 '''
 
 
+def local_map(p):
+    return f'<img class="atlas-local" src="mapas/{p["id"]}.svg" alt="" width="400" height="250">'
+
+
 def related(p, projects, tr):
     rank = lambda o: ((o["setor"] == p["setor"] and p["setor"] != "outros") * 2 + (o["alavanca"] == p["alavanca"]) * 2, o["nota"])
     best = sorted((o for o in projects if o["id"] != p["id"]), key=rank, reverse=True)[:3]
     return [(o, tr.get(o["id"])) for o in best]
+
+
+LEVER = {"eficiencia": "#ffd166", "eletrificacao": "#8ea6ff", "biomassa": "#8fd694", "hidrogenio": "#5fd6d3", "ccus": "#fd6e2c", "circularidade": "#eaa0d3"}
+
+
+def locate(lat, lon):
+    """Projeção Natural Earth, igual a project() em atlas-base.js."""
+    k, l, p = 2000 / (2 * math.pi * 0.8707), math.radians(lon), math.radians(lat)
+    a = p * p
+    b = a * a
+    return (1000 + k * l * (0.8707 - 0.131979 * a + b * (-0.013791 + b * (0.003971 * a - 0.001529 * b))),
+            540 - k * p * (1.007226 + a * (0.015085 + b * (-0.044475 + 0.028874 * a - 0.005916 * b))))
+
+
+def outlines():
+    out = []
+    for iso, d in json.loads(read(ATLAS / "mapa.json"))["paises"]:
+        for ring in re.findall(r"M([^M]+)", d):
+            start, _, rest = ring.replace("z", "").partition("l")
+            n = [float(v) for v in re.findall(r"-?\d*\.?\d+", start)][:2]
+            steps, pts = [float(v) for v in re.findall(r"-?\d*\.?\d+", rest)], [tuple(n)]
+            for dx, dy in zip(steps[::2], steps[1::2]):
+                pts.append((pts[-1][0] + dx, pts[-1][1] + dy))
+            out.append((str(iso), pts))
+    return out
+
+
+def clip(pts, w, h):
+    """Corta o contorno na janela 0..w x 0..h, com folga para a borda não aparecer."""
+    m = 6
+    for axis, limit, sign in ((0, -m, 1), (0, w + m, -1), (1, -m, 1), (1, h + m, -1)):
+        out = []
+        for a, b in zip(pts, pts[1:] + pts[:1]):
+            ia, ib = (a[axis] - limit) * sign >= 0, (b[axis] - limit) * sign >= 0
+            if ia:
+                out.append(a)
+            if ia != ib:
+                t = (limit - a[axis]) / (b[axis] - a[axis])
+                out.append((a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])))
+        pts = out
+        if not pts:
+            break
+    return pts
+
+
+def local_maps(projects):
+    """Mapa do entorno de cada projeto, com o país em destaque e o ponto no centro."""
+    rings, folder = outlines(), ATLAS / "mapas"
+    folder.mkdir(exist_ok=True)
+    for p in projects:
+        x, y = locate(p["lat"], p["lon"])
+        own = [r for iso, r in rings if iso == str(p["paisIso"])]
+        size = 0
+        for r in own:
+            xs, ys = [q[0] for q in r], [q[1] for q in r]
+            if min(xs) - 3 <= x <= max(xs) + 3 and min(ys) - 3 <= y <= max(ys) + 3:
+                size = max(size, max(xs) - min(xs), 1.6 * (max(ys) - min(ys)))
+        k = 400 / min(max(size * 1.5, 120), 380)
+        groups = {False: "", True: ""}
+        for iso, r in rings:
+            pts = clip([((a - x) * k + 200, (b - y) * k + 125) for a, b in r], 400, 250)
+            slim = pts[:1]
+            for q in pts:
+                if abs(q[0] - slim[-1][0]) + abs(q[1] - slim[-1][1]) >= 1.2:
+                    slim.append(q)
+            pts = slim
+            if len(pts) > 2:
+                groups[iso == str(p["paisIso"])] += "M" + " ".join(f"{a:.1f} {b:.1f}" for a, b in pts) + "z"
+        c = LEVER[p["alavanca"]]
+        write(folder / f'{p["id"]}.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="800" height="500" preserveAspectRatio="xMidYMid slice"><path fill="#0e2b32" d="M0 0h400v250H0z"/>'
+              f'<g stroke="#0e2b32" stroke-width="1.2" stroke-linejoin="round"><path fill="#1d4a52" d="{groups[False]}"/><path fill="#3c7a84" d="{groups[True]}"/></g>'
+              f'<circle cx="200" cy="125" r="26" fill="{c}" opacity=".18"/><circle cx="200" cy="125" r="15" fill="{c}" opacity=".3"/><circle cx="200" cy="125" r="7.5" fill="{c}" stroke="#0e2b32" stroke-width="2.5"/></svg>\n')
+    for f in folder.glob("*.svg"):
+        if f.stem not in {p["id"] for p in projects}:
+            f.unlink()
 
 
 def mini_map():
@@ -257,7 +337,6 @@ def images(projects):
     exe = next((x for x in map(shutil.which, names) if x), None)
     if not exe:
         sys.exit("Chrome ou Edge não encontrado.")
-    art = dict(re.findall(r"^    (\w+): '(<path.*)',?$", read(ROOT / "atlas-base.js"), re.M))
     (ATLAS / "img").mkdir(exist_ok=True)
 
     def one(p):
@@ -265,9 +344,9 @@ def images(projects):
         doc = f'''<!DOCTYPE html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=block" rel="stylesheet">
 <style>*{{margin:0;box-sizing:border-box}}body{{width:1200px;height:630px;overflow:hidden;background:#123840;color:#eef3f1;font-family:"Hanken Grotesk",sans-serif;display:grid;grid-template-columns:760px 440px}}
 main{{padding:56px 48px 52px 60px;display:flex;flex-direction:column}}img{{height:42px;align-self:flex-start}}h1{{font-size:{50 if len(p["titulo"]) < 66 else 43}px;line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:auto 0 18px;text-wrap:balance}}
-.w{{font-size:25px;color:#b5c4c4;line-height:1.35}}.n{{font-size:46px;font-weight:700;margin-top:26px;letter-spacing:-.02em}}.n small{{display:block;font-size:22px;font-weight:500;letter-spacing:0;color:#c7edc2}}svg{{width:440px;height:630px;background:#0e2b32}}</style>
+.w{{font-size:25px;color:#b5c4c4;line-height:1.35}}.n{{font-size:46px;font-weight:700;margin-top:26px;letter-spacing:-.02em}}.n small{{display:block;font-size:22px;font-weight:500;letter-spacing:0;color:#c7edc2}}.m{{width:440px;height:630px;object-fit:cover}}</style>
 <main><img src="{(ROOT / "assets/logo-full-light.png").as_uri()}"><h1>{e(p["titulo"])}</h1><p class="w">{e(p["empresa"])}<br>{e(p["local"])}, {e(p["pais"])}</p>{n}</main>
-<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet"><path d="M0 200h400v400H0z" fill="#1d4a52"/>{art[p["alavanca"]]}</svg>'''
+<img class="m" src="{(ATLAS / "mapas" / (p["id"] + ".svg")).as_uri()}">'''
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             src, png = Path(tmp, "p.html"), Path(tmp, "p.png")
             src.write_text(doc, encoding="utf-8")
@@ -293,6 +372,7 @@ def main():
             print(f'Sem tradução atual: {p["id"]} (base {stamp(p)})')
     if "--bases" in sys.argv:
         return
+    local_maps(projects)
     if "--imagens" in sys.argv:
         images(projects)
     parts, ids = shell(), {p["id"] for p in projects}

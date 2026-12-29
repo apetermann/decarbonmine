@@ -55,20 +55,14 @@
 
   function json(u) { return fetch(ROOT + u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
 
-  /* ---------- Ilustrações por alavanca ---------- */
-  var ART = {
-    eficiencia: '<path d="M0 190h400v60H0z" fill="#1d4a52"/><path d="M60 190V96h54v94zM128 190v-62h70v62z" fill="#2d6670"/><path d="M74 96V52h26v44z" fill="#3c7a84"/><path d="M212 168h120a22 22 0 0 0 0-44h-92" fill="none" stroke="#ffd166" stroke-width="10" stroke-linecap="round"/><path d="m262 100-26 24 26 24" fill="none" stroke="#ffd166" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 36c0-14 14-12 14-26M96 38c0-14 14-12 14-26" stroke="#ffd166" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>',
-    eletrificacao: '<path d="M0 200h400v50H0z" fill="#1d4a52"/><path d="M96 200 122 60h16l26 140M104 156h52M112 112h36M92 84h76M100 62h60" fill="none" stroke="#3c7a84" stroke-width="7" stroke-linejoin="round"/><path d="M92 84C40 100 20 98 0 92M168 84c80 34 160 30 232 0M160 62c90 34 170 28 240-6" fill="none" stroke="#8ea6ff" stroke-width="3" opacity=".8"/><path d="m286 96-44 66h34l-12 50 50-70h-36l18-46z" fill="#8ea6ff"/>',
-    biomassa: '<path d="M0 196c90-22 160 12 240-4s110-14 160-4v62H0z" fill="#1d4a52"/><path d="M210 196v-40a62 50 0 0 1 124 0v40z" fill="#2d6670"/><path d="M210 158h124" stroke="#3c7a84" stroke-width="6"/><path d="M118 200c0-52 2-82 0-116" stroke="#8fd694" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M118 132c-46 4-62-20-64-50 40-2 64 14 64 50zM118 104c4-40 28-58 66-60 2 40-20 62-66 60z" fill="#8fd694"/>',
-    hidrogenio: '<path d="M0 200h400v50H0z" fill="#1d4a52"/><rect x="54" y="118" width="190" height="66" rx="33" fill="#2d6670"/><path d="M96 118v66M202 118v66" stroke="#3c7a84" stroke-width="6"/><path d="M84 184v18M214 184v18" stroke="#3c7a84" stroke-width="10"/><path d="M288 124 336 88" stroke="#eef3f1" stroke-width="8"/><circle cx="286" cy="126" r="27" fill="#5fd6d3"/><circle cx="342" cy="84" r="27" fill="#5fd6d3"/>',
-    ccus: '<path d="M0 142h400v108H0z" fill="#1d4a52"/><path d="M0 176c100-16 180 14 260 0s100-8 140-2v76H0z" fill="#163e46"/><path d="M0 214c100-14 200 12 400-4v40H0z" fill="#10313a"/><path d="M70 142V44h30v98zM112 142V86h66v56z" fill="#3c7a84"/><path d="M178 110h78v104" fill="none" stroke="#fd6e2c" stroke-width="9" stroke-linejoin="round"/><path d="m238 200 18 22 18-22" fill="none" stroke="#fd6e2c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="214" cy="230" r="6" fill="#fd6e2c"/><circle cx="300" cy="232" r="6" fill="#fd6e2c"/><circle cx="326" cy="222" r="4" fill="#fd6e2c"/><circle cx="190" cy="222" r="4" fill="#fd6e2c"/>',
-    circularidade: '<path d="M0 200h400v50H0z" fill="#1d4a52"/><path d="M58 200l30-42 34 14 26-30 40 58z" fill="#2d6670"/><path d="M214 200v-34h42v34zM262 200v-34h42v34zM238 162v-34h42v34z" fill="#3c7a84"/><path d="M140 92a62 62 0 0 1 114-16M262 104a62 62 0 0 1-112 20" fill="none" stroke="#eaa0d3" stroke-width="10" stroke-linecap="round"/><path d="m262 50-4 30-29-5M142 150l4-29 29 6" fill="none" stroke="#eaa0d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'
-  };
-  function art(lever) {
-    return '<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h400v250H0z" fill="#123840"/>' + (ART[lever] || "") + "</svg>";
+  /* ---------- Imagem do projeto: mapa do local, coberto pela foto quando existe.
+     Os mapas saem de tools/gerar_atlas.py; sem mapa próprio, aparece o mapa-múndi. ---------- */
+  function map(id) {
+    var base = ROOT + "atlas/";
+    return '<img class="atlas-local" src="' + base + "mapas/" + esc(id) + '.svg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + base + 'mapa-mini.svg\'">';
   }
   function media(p) {
-    return '<div class="atlas-media"' + (p.foto && p.foto.commons ? ' data-photo="' + esc(p.id) + '"' : "") + ">" + art(p.alavanca) +
+    return '<div class="atlas-media"' + (p.foto && p.foto.commons ? ' data-photo="' + esc(p.id) + '"' : "") + ">" + map(p.id) +
       (isNew(p) ? '<span class="atlas-media__new">' + t("new") + "</span>" : "") + "</div>";
   }
 
@@ -124,13 +118,12 @@
     });
   }
 
-  window.DCMatlas = { t: t, en: en, esc: esc, txt: txt, url: url, num: num, date: date, project: project, projected: projected, localize: localize, json: json, art: art, media: media, paintPhotos: paintPhotos };
+  window.DCMatlas = { t: t, en: en, esc: esc, txt: txt, url: url, num: num, date: date, project: project, projected: projected, localize: localize, json: json, media: media, paintPhotos: paintPhotos };
 
   /* ---------- Páginas de projeto (atlas/<id>.html) ---------- */
   var page = document.getElementById("atlasPagina");
   if (page) {
     var foto = page.getAttribute("data-foto");
-    [].forEach.call(document.querySelectorAll("[data-art]"), function (el) { el.innerHTML = art(el.getAttribute("data-art")); });
     var swap = function () {
       [].forEach.call(document.querySelectorAll("[data-en]"), function (el) {
         if (!el.hasAttribute("data-pt")) el.setAttribute("data-pt", el.textContent);

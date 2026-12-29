@@ -574,7 +574,8 @@
    "paisIso": 620,
    "lat": 38.93,
    "lon": -9.01,
-   "incluidoEm": "2026-12-29"
+   "incluidoEm": "2026-12-29",
+   "foto": {"commons": "Cimpor (Alhandra) 01.jpg", "legenda": "Fábrica da Cimpor em Alhandra"}
   },
   {
    "id": "basf-ludwigshafen",
