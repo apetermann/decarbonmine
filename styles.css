@@ -756,9 +756,4 @@ em { font-style: italic; }
   html { scroll-behavior: auto; }
 }
 
-/* ---------- Atlas ---------- */
-.atlas { background: var(--petrol-deep); padding-top: clamp(4.5rem, 9vw, 6rem); }
-.atlas__frame { display: block; width: 100%; height: 100vh; border: 0; background: var(--petrol-deep); }
-.atlas__note { max-width: 1100px; margin-inline: auto; padding: 1rem 20px 0; color: var(--on-dark-60); font-size: 0.95rem; }
-.atlas__note:empty { display: none; }
 @media (max-width: 560px) { .footer__nav { flex-wrap: wrap; } }

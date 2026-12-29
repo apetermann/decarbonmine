@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n-title="meta.atlas_title">Atlas da Descarbonização Industrial — DeCarbonMine</title>
-  <meta name="description" content="Projetos reais de descarbonização industrial no mundo, organizados por alavanca, com emissões, status, investimento e fonte." />
+  <meta name="description" content="Mapa interativo de projetos reais de descarbonização industrial no mundo, com emissões, estágio, investimento e fonte." />
   <link rel="canonical" href="https://decarbonmine.com/atlas.html" />
   <meta name="theme-color" content="#123840" />
   <meta property="og:type" content="website" />
@@ -13,13 +13,13 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://decarbonmine.com/atlas.html" />
   <meta property="og:title" content="Atlas da Descarbonização Industrial — DeCarbonMine" />
-  <meta property="og:description" content="Projetos reais de descarbonização industrial no mundo, organizados por alavanca, com emissões, status, investimento e fonte." />
+  <meta property="og:description" content="Mapa interativo de projetos reais de descarbonização industrial no mundo, com emissões, estágio, investimento e fonte." />
   <meta property="og:image" content="https://decarbonmine.com/assets/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Atlas da Descarbonização Industrial — DeCarbonMine" />
-  <meta name="twitter:description" content="Projetos reais de descarbonização industrial no mundo, organizados por alavanca, com emissões, status, investimento e fonte." />
+  <meta name="twitter:description" content="Mapa interativo de projetos reais de descarbonização industrial no mundo, com emissões, estágio, investimento e fonte." />
   <meta name="twitter:image" content="https://decarbonmine.com/assets/og-image.jpg" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
@@ -29,6 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="atlas.css" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo" data-i18n="a11y.skip">Pular para o conteúdo</a>
@@ -62,13 +63,69 @@
 
   <main id="conteudo">
     <!-- ===== ATLAS =====
-         O conteúdo vem de atlas/index.html, atualizado por pull request.
-         Ajustes de aparência ficam em atlas.js, nunca naquele arquivo. -->
-    <section class="atlas" aria-label="Atlas da Descarbonização Industrial">
-      <p class="atlas__note" data-i18n="atlas.lang_note"></p>
-      <iframe class="atlas__frame" id="atlasFrame" src="atlas/index.html" title="Atlas da Descarbonização Industrial"></iframe>
-      <noscript><p class="atlas__note"><a href="atlas/index.html">Abrir o Atlas em página própria</a></p></noscript>
+         Dados em atlas/projetos.json; mapa em atlas/mapa.json; aparência em atlas.css e atlas.js. -->
+    <header class="page-header atlas-hero">
+      <div class="page-header__glow" aria-hidden="true"></div>
+      <div class="page-header__inner">
+        <span class="section__index section__index--light" data-i18n="atlas.index">Observatório mundial</span>
+        <h1 class="page-header__title" data-i18n-html="atlas.title">Atlas da <em>Descarbonização Industrial</em></h1>
+        <p class="page-header__lede" data-i18n="atlas.lede">Projetos reais, no mundo inteiro, com número de emissão, estágio, investimento e fonte. Clique no mapa para abrir cada um.</p>
+        <dl class="atlas-stats" id="atlasStats"></dl>
+      </div>
+    </header>
+
+    <section class="atlas-map" aria-labelledby="mapaTitulo">
+      <div class="container">
+        <h2 class="sr-only" id="mapaTitulo" data-i18n="atlas.map_h">Mapa dos projetos</h2>
+        <p class="atlas-note" data-i18n="atlas.lang_note"></p>
+        <div class="atlas-levers" id="atlasLevers" role="group" data-i18n-attr="aria-label:atlas.levers" aria-label="Filtrar por alavanca"></div>
+        <div class="atlas-stage">
+          <div class="atlas-canvas" id="atlasCanvas">
+            <svg id="atlasSvg" aria-hidden="true"><g id="atlasLand"></g></svg>
+            <div class="atlas-pins" id="atlasPins"></div>
+            <div class="atlas-zoom">
+              <button type="button" id="zoomIn" data-i18n-attr="aria-label:atlas.zoom_in" aria-label="Aproximar">+</button>
+              <button type="button" id="zoomOut" data-i18n-attr="aria-label:atlas.zoom_out" aria-label="Afastar">−</button>
+            </div>
+          </div>
+          <aside class="atlas-panel" id="atlasPanel" aria-live="polite"></aside>
+        </div>
+        <div class="atlas-under">
+          <div class="atlas-regions" id="atlasRegions" role="group" data-i18n-attr="aria-label:atlas.regions" aria-label="Ir para a região"></div>
+          <p class="atlas-legend"><span><i class="lg lg--op"></i><b data-i18n="atlas.s_operando">Em operação</b></span><span><i class="lg lg--co"></i><b data-i18n="atlas.s_em_construcao">Em construção</b></span><span><i class="lg lg--an"></i><b data-i18n="atlas.s_anunciado">Anunciado</b></span></p>
+        </div>
+        <noscript><p class="atlas-note">Ative o JavaScript para ver o mapa. Os dados estão em <a href="atlas/projetos.json">atlas/projetos.json</a>.</p></noscript>
+      </div>
     </section>
+
+    <section class="section atlas-list" id="projetos">
+      <div class="container">
+        <div class="atlas-list__head">
+          <h2 class="section__title" data-i18n-html="atlas.list_title">Todos os <em>projetos</em></h2>
+          <div class="atlas-tools">
+            <label><span class="sr-only" data-i18n="atlas.search">Buscar</span><input type="search" id="atlasSearch" data-i18n-attr="placeholder:atlas.search_ph" placeholder="Empresa, país ou tema" /></label>
+            <label><span class="sr-only" data-i18n="atlas.status">Estágio</span><select id="atlasStatus"></select></label>
+            <label><span class="sr-only" data-i18n="atlas.sort">Ordenar</span><select id="atlasSort"></select></label>
+          </div>
+        </div>
+        <p class="atlas-count" id="atlasCount" role="status"></p>
+        <div class="atlas-grid" id="atlasGrid"></div>
+      </div>
+    </section>
+
+    <section class="section atlas-method">
+      <div class="container">
+        <h2 class="section__title" data-i18n-html="atlas.m_title">Como os projetos <em>entram aqui</em></h2>
+        <div class="atlas-method__cols">
+          <div><h3 data-i18n="atlas.m1_h">Evidência</h3><p data-i18n="atlas.m1">Só entra projeto com fonte primária ou imprensa confiável. Número de emissão e de custo só aparece quando a fonte declara, e o que é projetado está escrito como projetado.</p></div>
+          <div><h3 data-i18n="atlas.m2_h">Nota de governança</h3><p data-i18n="atlas.m2">Soma de cinco critérios de 0 a 10: impacto, custo, maturidade, transferibilidade e novidade. É uma leitura comparativa, não uma medida física.</p></div>
+          <div><h3 data-i18n="atlas.m3_h">Eleição do mês</h3><p data-i18n="atlas.m3">Concorrem projetos com número de emissão declarado. Anúncio sem investimento fechado aparece no mapa, mas fica fora da eleição.</p></div>
+        </div>
+        <p class="atlas-credit" data-i18n="atlas.credit">Posições aproximadas, por município ou região. Mapa: Natural Earth. Fotos: Wikimedia Commons, com autor e licença em cada imagem; onde não há foto livre, usamos ilustração da alavanca.</p>
+      </div>
+    </section>
+
+    <dialog class="atlas-dialog" id="atlasDialog" aria-labelledby="dlgTitulo"></dialog>
 
     <!-- ===== CTA ===== -->
     <section class="section section--cta">
