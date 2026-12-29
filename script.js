@@ -92,7 +92,20 @@
   var FORM_ENDPOINT = "https://formspree.io/f/mykaerpy";
 
   var form = document.getElementById("contactForm");
+  var fromProject = "";
   if (form) {
+    /* Vindo do Atlas (contato.html?projeto=id): a mensagem já começa com o projeto */
+    var pid = (/[?&]projeto=([a-z0-9-]+)/.exec(location.search) || [])[1];
+    if (pid && window.DCMatlas) {
+      var A = window.DCMatlas;
+      Promise.all([A.json("atlas/projetos.json"), A.json("atlas/projetos.en.json").catch(function () { return {}; })]).then(function (d) {
+        var p = d[0].projetos.filter(function (x) { return x.id === pid; })[0], box = form.querySelector("#cMessage");
+        if (!p) return;
+        fromProject = pid;
+        p = A.localize(p, d[1]);
+        if (!box.value) box.value = A.t("contact_msg").replace("{t}", p.titulo).replace("{e}", p.empresa).replace("{l}", p.pais) + "\n\n";
+      }).catch(function () {});
+    }
     var statusEl = form.querySelector(".form__status");
     var submitBtn = form.querySelector(".form__submit");
     var submitLabel = submitBtn ? submitBtn.querySelector("[data-i18n]") : null;
@@ -173,6 +186,8 @@
         segment: form.querySelector("#cSegment") ? form.querySelector("#cSegment").value : "",
         message: form.querySelector("#cMessage").value.trim()
       };
+
+      if (fromProject) payload.atlas_project = fromProject;
 
       fetch(FORM_ENDPOINT, {
         method: "POST",

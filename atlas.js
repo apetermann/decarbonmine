@@ -1,15 +1,18 @@
 /* ============================================================
    DeCarbonMine: Atlas da Descarbonização Industrial
    Lê atlas/projetos.json e atlas/mapa.json e monta o mapa,
-   os cartões e a janela de detalhes. Textos em i18n.js.
+   os cartões e a janela de detalhes. Textos em i18n.js;
+   funções comuns em atlas-base.js.
    ============================================================ */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var canvas = $("atlasCanvas");
   if (!canvas) return;
+  var A = window.DCMatlas, t = A.t, en = A.en, esc = A.esc, txt = A.txt, url = A.url, num = A.num, date = A.date, media = A.media, json = A.json;
 
   var LEVERS = ["eficiencia", "eletrificacao", "biomassa", "hidrogenio", "ccus", "circularidade"];
+  var SECTORS = ["mineracao", "siderurgia", "cimento", "quimica_fertilizantes", "papel_celulose", "vidro_ceramica", "outros"];
   var STATUS = ["operando", "em_construcao", "anunciado"];
   var REGIONS = {
     mundo: null,
@@ -19,119 +22,35 @@
     oceania: [110, -9, 156, -42]
   };
   var W = 2040, SPAN = 1680, HOME = 1050, TOP = 25, BOTTOM = 890;
-  var projects = [], byId = {}, updated = "";
-  var state = { lever: "", status: "", q: "", sort: "recent", sel: null, group: null, region: "mundo" };
+  var raw = [], tr = {}, pages = {}, projects = [], byId = {}, updated = "";
+  var state = { lever: "", sector: "", status: "", q: "", sort: "recent", sel: null, group: null, region: "mundo" };
   var view = { x: HOME, y: (TOP + BOTTOM) / 2, k: 1 };
   var land = $("atlasLand"), pinsEl = $("atlasPins"), panel = $("atlasPanel"), dialog = $("atlasDialog");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Utilidades ---------- */
-  function t(k) { return window.DCMi18n ? window.DCMi18n.t("atlas." + k) : k; }
-  function en() { return !!window.DCMi18n && window.DCMi18n.getLang() === "en"; }
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  function txt(s) { return esc(s).replace(/CO2/g, "CO₂").replace(/\bm3\b/g, "m³").replace(/\bH2\b/g, "H₂"); }
-  function url(u) { return /^https:\/\//i.test(u || "") ? esc(u) : "#"; }
-  function num(n) { return n.toLocaleString(en() ? "en-US" : "pt-BR"); }
-  function date(d) {
-    var p = String(d).split("-");
-    return p.length === 3 ? (en() ? p[0] + "-" + p[1] + "-" + p[2] : p[2] + "/" + p[1] + "/" + p[0]) : esc(d);
-  }
   function plain(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
-  function isNew(p) { return (Date.now() - Date.parse(p.incluidoEm)) / 864e5 < 8 && p.incluidoEm !== "2026-12-27"; }
   function track(name, props) { if (window.DCMtrack) window.DCMtrack(name, props); }
-
-  /* Projeção Natural Earth, a mesma usada para gerar mapa.json */
-  function project(lat, lon) {
-    var k = 2000 / (2 * Math.PI * 0.8707), l = lon * Math.PI / 180, p = lat * Math.PI / 180, a = p * p, b = a * a;
-    return [
-      1000 + k * l * (0.8707 - 0.131979 * a + b * (-0.013791 + b * (0.003971 * a - 0.001529 * b))),
-      540 - k * p * (1.007226 + a * (0.015085 + b * (-0.044475 + 0.028874 * a - 0.005916 * b)))
-    ];
-  }
-
-  /* ---------- Ilustrações por alavanca ---------- */
-  var ART = {
-    eficiencia: '<path d="M0 190h400v60H0z" fill="#1d4a52"/><path d="M60 190V96h54v94zM128 190v-62h70v62z" fill="#2d6670"/><path d="M74 96V52h26v44z" fill="#3c7a84"/><path d="M212 168h120a22 22 0 0 0 0-44h-92" fill="none" stroke="#ffd166" stroke-width="10" stroke-linecap="round"/><path d="m262 100-26 24 26 24" fill="none" stroke="#ffd166" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 36c0-14 14-12 14-26M96 38c0-14 14-12 14-26" stroke="#ffd166" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>',
-    eletrificacao: '<path d="M0 200h400v50H0z" fill="#1d4a52"/><path d="M96 200 122 60h16l26 140M104 156h52M112 112h36M92 84h76M100 62h60" fill="none" stroke="#3c7a84" stroke-width="7" stroke-linejoin="round"/><path d="M92 84C40 100 20 98 0 92M168 84c80 34 160 30 232 0M160 62c90 34 170 28 240-6" fill="none" stroke="#8ea6ff" stroke-width="3" opacity=".8"/><path d="m286 96-44 66h34l-12 50 50-70h-36l18-46z" fill="#8ea6ff"/>',
-    biomassa: '<path d="M0 196c90-22 160 12 240-4s110-14 160-4v62H0z" fill="#1d4a52"/><path d="M210 196v-40a62 50 0 0 1 124 0v40z" fill="#2d6670"/><path d="M210 158h124" stroke="#3c7a84" stroke-width="6"/><path d="M118 200c0-52 2-82 0-116" stroke="#8fd694" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M118 132c-46 4-62-20-64-50 40-2 64 14 64 50zM118 104c4-40 28-58 66-60 2 40-20 62-66 60z" fill="#8fd694"/>',
-    hidrogenio: '<path d="M0 200h400v50H0z" fill="#1d4a52"/><rect x="54" y="118" width="190" height="66" rx="33" fill="#2d6670"/><path d="M96 118v66M202 118v66" stroke="#3c7a84" stroke-width="6"/><path d="M84 184v18M214 184v18" stroke="#3c7a84" stroke-width="10"/><path d="M288 124 336 88" stroke="#eef3f1" stroke-width="8"/><circle cx="286" cy="126" r="27" fill="#5fd6d3"/><circle cx="342" cy="84" r="27" fill="#5fd6d3"/>',
-    ccus: '<path d="M0 142h400v108H0z" fill="#1d4a52"/><path d="M0 176c100-16 180 14 260 0s100-8 140-2v76H0z" fill="#163e46"/><path d="M0 214c100-14 200 12 400-4v40H0z" fill="#10313a"/><path d="M70 142V44h30v98zM112 142V86h66v56z" fill="#3c7a84"/><path d="M178 110h78v104" fill="none" stroke="#fd6e2c" stroke-width="9" stroke-linejoin="round"/><path d="m238 200 18 22 18-22" fill="none" stroke="#fd6e2c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="214" cy="230" r="6" fill="#fd6e2c"/><circle cx="300" cy="232" r="6" fill="#fd6e2c"/><circle cx="326" cy="222" r="4" fill="#fd6e2c"/><circle cx="190" cy="222" r="4" fill="#fd6e2c"/>',
-    circularidade: '<path d="M0 200h400v50H0z" fill="#1d4a52"/><path d="M58 200l30-42 34 14 26-30 40 58z" fill="#2d6670"/><path d="M214 200v-34h42v34zM262 200v-34h42v34zM238 162v-34h42v34z" fill="#3c7a84"/><path d="M140 92a62 62 0 0 1 114-16M262 104a62 62 0 0 1-112 20" fill="none" stroke="#eaa0d3" stroke-width="10" stroke-linecap="round"/><path d="m262 50-4 30-29-5M142 150l4-29 29 6" fill="none" stroke="#eaa0d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'
-  };
-  function media(p) {
-    return '<div class="atlas-media"' + (p.foto && p.foto.commons ? ' data-photo="' + esc(p.id) + '"' : "") + '>' +
-      '<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h400v250H0z" fill="#123840"/>' + (ART[p.alavanca] || "") + "</svg>" +
-      (isNew(p) ? '<span class="atlas-media__new">' + t("new") + "</span>" : "") + "</div>";
-  }
-
-  /* ---------- Fotos do Wikimedia Commons: autor e licença vêm da origem ---------- */
-  var photos = null;
-  function loadPhotos() {
-    if (photos) return photos;
-    var names = projects.filter(function (p) { return p.foto && p.foto.commons; }).map(function (p) { return "File:" + p.foto.commons; });
-    if (!names.length) return (photos = Promise.resolve({}));
-    var batches = [];
-    for (var i = 0; i < names.length; i += 40) batches.push(names.slice(i, i + 40));
-    photos = Promise.all(batches.map(function (b) {
-      return fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl&titles=" + encodeURIComponent(b.join("|")), { referrerPolicy: "no-referrer" })
-        .then(function (r) { return r.json(); })
-        .catch(function () { return {}; });
-    })).then(function (all) {
-      var map = {};
-      all.forEach(function (j) {
-        ((j.query && j.query.pages) || []).forEach(function (pg) {
-          var ii = pg.imageinfo && pg.imageinfo[0], m = ii && ii.extmetadata;
-          if (!m || !m.LicenseShortName || !/^(cc|public domain|pd|no restrictions)/i.test(m.LicenseShortName.value) || /-n[cd]/i.test(m.LicenseShortName.value)) return;
-          var artist = new DOMParser().parseFromString((m.Artist && m.Artist.value) || "", "text/html").body.textContent.trim().replace(/\s+/g, " ");
-          map[pg.title.replace(/^File:/, "")] = { src: ii.thumburl || ii.url, page: ii.descriptionurl, by: artist.slice(0, 90), lic: m.LicenseShortName.value, licUrl: m.LicenseUrl && m.LicenseUrl.value };
-        });
-      });
-      return map;
-    });
-    return photos;
-  }
-  function paintPhotos(root) {
-    var els = [].slice.call(root.querySelectorAll("[data-photo]"));
-    if (!els.length) return;
-    loadPhotos().then(function (map) {
-      els.forEach(function (el) {
-        var p = byId[el.getAttribute("data-photo")], f = map[p.foto.commons.replace(/_/g, " ")];
-        if (!f || !/^https:\/\/upload\.wikimedia\.org\//.test(f.src)) return;
-        var img = new Image();
-        img.alt = p.foto.legenda || "";
-        img.loading = "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
-        img.onload = function () {
-          img.classList.add("is-in");
-          var c = el.parentNode && el.parentNode.querySelector(".atlas-photo-credit");
-          if (c) c.innerHTML = txt(p.foto.legenda ? p.foto.legenda + ". " : "") + t("photo") + ": " + esc(f.by) + (f.by ? ", " : "") +
-            (f.licUrl ? '<a href="' + url(f.licUrl.replace(/^http:/, "https:")) + '" target="_blank" rel="noopener">' + esc(f.lic) + "</a>" : esc(f.lic)) +
-            ', <a href="' + url(f.page) + '" target="_blank" rel="noopener">Wikimedia Commons</a>.';
-        };
-        img.onerror = function () { img.remove(); };
-        img.src = f.src;
-        el.insertBefore(img, el.querySelector(".atlas-media__new"));
-      });
-    });
-  }
 
   /* ---------- Blocos comuns ---------- */
   function tag(p) { return '<p class="atlas-tag" data-lv="' + esc(p.alavanca) + '"><i></i>' + t("a_" + p.alavanca) + " <span>" + t("s_" + p.status) + "</span></p>"; }
   function place(p) { return '<p class="atlas-place">' + txt(p.empresa) + "<br>" + txt(p.local) + ", " + txt(p.pais) + "</p>"; }
   function figure(p) {
     if (p.tco2e == null) return '<p class="atlas-num atlas-num--nd"><strong>' + t("undisclosed") + "</strong></p>";
-    return '<p class="atlas-num"><strong>' + num(p.tco2e) + "</strong><span>" + t(p.status === "operando" ? "per_year" : "projected") + "</span></p>";
+    return '<p class="atlas-num"><strong>' + num(p.tco2e) + "</strong><span>" + t(A.projected(p) ? "projected" : "per_year") + "</span></p>";
   }
+
+  function replica(p) { return '<div class="atlas-replica"><strong>' + t("transfer") + "</strong><p>" + txt(p.transferibilidade) + "</p></div>"; }
+  function contact(p) { return '<a class="atlas-btn" data-cta="' + esc(p.id) + '" href="contato.html?projeto=' + encodeURIComponent(p.id) + '#contactForm">' + t("cta") + "</a>"; }
+  function href(p) { return pages[p.id] ? "atlas/" + encodeURIComponent(p.id) + ".html" : "atlas.html#" + encodeURIComponent(p.id); }
 
   /* ---------- Filtros ---------- */
   function matches(p, skipLever) {
     if (!skipLever && state.lever && p.alavanca !== state.lever) return false;
+    if (state.sector && p.setor !== state.sector) return false;
     if (state.status && p.status !== state.status) return false;
     if (state.q) {
-      var hay = plain([p.titulo, p.empresa, p.pais, p.local, p.regiao, p.setor, p.capacidade, t("a_" + p.alavanca)].join(" "));
+      var hay = plain([p.titulo, p.empresa, p.pais, p.local, p.regiao, t("se_" + p.setor), p.capacidade, t("a_" + p.alavanca)].join(" "));
       if (!plain(state.q).split(/\s+/).every(function (w) { return hay.indexOf(w) > -1; })) return false;
     }
     return true;
@@ -153,6 +72,11 @@
   function renderSelects() {
     $("atlasStatus").innerHTML = '<option value="">' + t("all_status") + "</option>" + STATUS.map(function (s) { return '<option value="' + s + '">' + t("s_" + s) + "</option>"; }).join("");
     $("atlasStatus").value = state.status;
+    var used = SECTORS.filter(function (s) { return projects.some(function (p) { return p.setor === s; }); });
+    [].forEach.call(document.querySelectorAll("[data-sector]"), function (el) {
+      el.innerHTML = '<option value="">' + t("all_sectors") + "</option>" + used.map(function (s) { return '<option value="' + s + '">' + t("se_" + s) + "</option>"; }).join("");
+      el.value = state.sector;
+    });
     $("atlasSort").innerHTML = ["recent", "impact", "score"].map(function (s) { return '<option value="' + s + '">' + t("o_" + s) + "</option>"; }).join("");
     $("atlasSort").value = state.sort;
   }
@@ -170,9 +94,22 @@
     $("atlasCount").textContent = list.length ? list.length + " " + t(list.length === 1 ? "count1" : "count") : "";
     var g = $("atlasGrid");
     g.innerHTML = list.length ? list.map(function (p) {
-      return '<article class="atlas-card">' + media(p) + '<div class="atlas-card__body">' + tag(p) + '<h3><button type="button" data-open="' + esc(p.id) + '">' + txt(p.titulo) + "</button></h3>" + place(p) + figure(p) + "</div></article>";
+      return '<article class="atlas-card">' + media(p) + '<div class="atlas-card__body">' + tag(p) + '<h3><a data-open="' + esc(p.id) + '" href="' + href(p) + '">' + txt(p.titulo) + "</a></h3>" + place(p) + replica(p) + figure(p) + "</div></article>";
     }).join("") : '<p class="atlas-empty">' + t("none") + ' <button type="button" class="atlas-link" data-clear>' + t("clear") + "</button></p>";
-    paintPhotos(g);
+    A.paintPhotos(g, projects);
+  }
+
+  /* ---------- Eleição do mês: maior nota entre os que concorrem; empate pela maior redução ---------- */
+  function renderLeader() {
+    var run = projects.filter(function (p) { return p.elegivel; }).sort(function (a, b) { return b.nota - a.nota || (b.tco2e || 0) - (a.tco2e || 0); });
+    var p = run[0], el = $("atlasLeader"), d = updated.split("-");
+    el.hidden = !p;
+    if (!p) return;
+    var month = new Date(+d[0], +d[1] - 1, 1).toLocaleDateString(en() ? "en-US" : "pt-BR", { month: "long", year: "numeric" });
+    el.innerHTML = '<div class="atlas-leader__media">' + media(p) + '<p class="atlas-photo-credit"></p></div><div class="atlas-leader__body"><p class="section__index">' + t("leader") + " " + esc(month) + "</p>" + tag(p) +
+      "<h2>" + txt(p.titulo) + "</h2>" + place(p) + '<div class="atlas-leader__nums">' + figure(p) + '<p class="atlas-num"><strong>' + esc(p.nota) + " / 50</strong><span>" + t("score") + "</span></p></div>" + replica(p) +
+      '<div class="atlas-actions"><a class="atlas-btn" data-open="' + esc(p.id) + '" href="' + href(p) + '">' + t("open") + '</a></div><p class="atlas-leader__rule">' + t("leader_rule").replace("{n}", run.length) + "</p></div>";
+    A.paintPhotos(el, projects);
   }
 
   /* ---------- Painel do mapa ---------- */
@@ -186,7 +123,7 @@
     if (p) {
       panel.innerHTML = media(p) + '<p class="atlas-photo-credit"></p><div class="atlas-panel__pad">' + tag(p) + "<h3>" + txt(p.titulo) + "</h3>" + place(p) + figure(p) +
         '<div class="atlas-actions"><button type="button" class="atlas-btn" data-open="' + esc(p.id) + '">' + t("open") + '</button><a class="atlas-link" data-src="' + esc(p.id) + '" href="' + url(p.fonteUrl) + '" target="_blank" rel="noopener">' + t("source") + '</a><button type="button" class="atlas-link" data-back>' + t("back") + "</button></div></div>";
-      paintPhotos(panel);
+      A.paintPhotos(panel, projects);
     } else if (state.group) {
       panel.innerHTML = '<div class="atlas-panel__pad"><h3 class="atlas-panel__lead">' + state.group.length + " " + t("here") + "</h3>" + mini(state.group.map(function (i) { return byId[i]; })) + "</div>";
     } else {
@@ -274,15 +211,15 @@
   function openDialog(id) {
     var p = byId[id];
     if (!p) return;
-    var facts = [["invest", txt(p.investimento)], ["capacity", txt(p.capacidade)], ["transfer", txt(p.transferibilidade)], ["score", esc(p.nota) + " / 50"], ["election", t(p.elegivel ? "elig" : "inelig")],
+    var facts = [["invest", txt(p.investimento)], ["capacity", txt(p.capacidade)], ["sector", t("se_" + p.setor)], ["score", esc(p.nota) + " / 50"], ["election", t(p.elegivel ? "elig" : "inelig")],
       ["sources", [[p.fonte + " (" + date(p.fonteData) + ")", p.fonteUrl]].concat(p.fontesExtra || []).map(function (f) { return '<a href="' + url(f[1]) + '" target="_blank" rel="noopener">' + txt(f[0]) + "</a>"; }).join("")]];
-    dialog.innerHTML = '<button type="button" class="atlas-dialog__close" data-close aria-label="' + t("close") + '">×</button>' + media(p) + '<p class="atlas-photo-credit"></p><div class="atlas-dialog__body">' + tag(p) + '<h2 id="dlgTitulo">' + txt(p.titulo) + "</h2>" + place(p) + figure(p) +
-      '<dl class="atlas-facts">' + facts.map(function (f) { return "<div><dt>" + t(f[0]) + "</dt><dd>" + f[1] + "</dd></div>"; }).join("") + "</dl>" +
-      '<div class="atlas-actions"><a class="atlas-btn" data-src="' + esc(p.id) + '" href="' + url(p.fonteUrl) + '" target="_blank" rel="noopener">' + t("source") + '</a><button type="button" class="atlas-link" data-map="' + esc(p.id) + '">' + t("see_map") + "</button></div></div>";
+    dialog.innerHTML = '<button type="button" class="atlas-dialog__close" data-close aria-label="' + t("close") + '">×</button>' + media(p) + '<p class="atlas-photo-credit"></p><div class="atlas-dialog__body">' + tag(p) + '<h2 id="dlgTitulo">' + txt(p.titulo) + "</h2>" + place(p) + figure(p) + replica(p) +
+      '<div class="atlas-actions">' + contact(p) + '<a class="atlas-link" data-src="' + esc(p.id) + '" href="' + url(p.fonteUrl) + '" target="_blank" rel="noopener">' + t("source") + '</a><button type="button" class="atlas-link" data-map="' + esc(p.id) + '">' + t("see_map") + '</button><button type="button" class="atlas-link" data-copy="' + esc(new URL(href(p), location.href).href) + '">' + t("copy") + "</button></div>" +
+      '<dl class="atlas-facts">' + facts.map(function (f) { return "<div><dt>" + t(f[0]) + "</dt><dd>" + f[1] + "</dd></div>"; }).join("") + "</dl></div>";
     dialog.setAttribute("data-id", id);
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
-    paintPhotos(dialog);
+    A.paintPhotos(dialog, projects);
     try { history.replaceState(null, "", "#" + id); } catch (e) {}
     track("atlas_detalhes", { id: id });
   }
@@ -295,12 +232,18 @@
     renderLevers(); renderGrid(); renderPanel(); renderPins();
   }
   document.addEventListener("click", function (e) {
-    var el = e.target.closest ? e.target.closest("[data-open],[data-sel],[data-back],[data-close],[data-map],[data-clear],[data-l],[data-r],[data-src]") : null;
+    var el = e.target.closest ? e.target.closest("[data-open],[data-sel],[data-back],[data-close],[data-map],[data-clear],[data-l],[data-r],[data-src],[data-copy],[data-cta]") : null;
     if (e.target === dialog) { dialog.close(); return; }
     if (!el) return;
     var g = function (a) { return el.getAttribute(a); };
     if (el.hasAttribute("data-src")) track("atlas_fonte", { id: g("data-src") });
-    else if (el.hasAttribute("data-open")) openDialog(g("data-open"));
+    else if (el.hasAttribute("data-cta")) track("atlas_contato", { id: g("data-cta") });
+    else if (el.hasAttribute("data-copy")) A.copy(el);
+    else if (el.hasAttribute("data-open")) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      openDialog(g("data-open"));
+    }
     else if (el.hasAttribute("data-sel")) select(g("data-sel"), true);
     else if (el.hasAttribute("data-back")) select(null);
     else if (el.hasAttribute("data-close")) dialog.close();
@@ -320,12 +263,15 @@
       var r = g("data-r"), q = REGIONS[r];
       setRegion(r);
       $("atlasRegions").querySelector('[data-r="' + r + '"]').focus({ preventScroll: true });
-      fly(q ? fit([project(q[1], q[0]), project(q[1], q[2]), project(q[3], q[0]), project(q[3], q[2])], 6) : { x: HOME, y: (TOP + BOTTOM) / 2, k: 1 });
+      fly(q ? fit([A.project(q[1], q[0]), A.project(q[1], q[2]), A.project(q[3], q[0]), A.project(q[3], q[2])], 6) : { x: HOME, y: (TOP + BOTTOM) / 2, k: 1 });
     }
   });
-  function clearFilters() { state.lever = state.status = state.q = ""; $("atlasSearch").value = ""; renderSelects(); refresh(); }
+  function clearFilters() { state.lever = state.sector = state.status = state.q = ""; $("atlasSearch").value = ""; renderSelects(); refresh(); }
   $("atlasSearch").addEventListener("input", function () { state.q = this.value.trim(); refresh(); });
   $("atlasStatus").addEventListener("change", function () { state.status = this.value; refresh(); });
+  [].forEach.call(document.querySelectorAll("[data-sector]"), function (el) {
+    el.addEventListener("change", function () { state.sector = this.value; renderSelects(); refresh(); });
+  });
   $("atlasSort").addEventListener("change", function () { state.sort = this.value; renderGrid(); });
   function zoom(f) { setRegion(""); fly({ x: view.x, y: view.y, k: view.k * f }); }
   $("zoomIn").addEventListener("click", function () { zoom(1.8); });
@@ -367,16 +313,21 @@
   window.addEventListener("hashchange", function () { openDialog(decodeURIComponent(location.hash.slice(1))); });
 
   function renderAll() {
-    renderStats(); renderSelects(); renderRegions(); renderLevers(); renderGrid(); renderPanel(); paint();
+    projects = raw.map(function (p) { return A.localize(p, tr); });
+    projects.forEach(function (p) { p.xy = A.project(p.lat, p.lon); byId[p.id] = p; });
+    $("atlasLangNote").textContent = en() && projects.some(function (p) { return !p.traduzido; }) ? t("lang_note") : "";
+    renderStats(); renderLeader(); renderSelects(); renderRegions(); renderLevers(); renderGrid(); renderPanel(); paint();
     if (dialog.open) openDialog(dialog.getAttribute("data-id"));
   }
 
   /* ---------- Carga ---------- */
-  function json(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
-  json("atlas/projetos.json").then(function (d) {
+  function optional(u) { return json(u).catch(function () { return {}; }); }
+  Promise.all([json("atlas/projetos.json"), optional("atlas/projetos.en.json"), optional("atlas/paginas.json")]).then(function (all) {
+    var d = all[0];
+    tr = all[1];
+    (all[2].paginas || []).forEach(function (i) { pages[i] = 1; });
     updated = d.atualizadoEm;
-    projects = d.projetos;
-    projects.forEach(function (p) { p.xy = project(p.lat, p.lon); byId[p.id] = p; });
+    raw = d.projetos;
     renderAll();
     new MutationObserver(renderAll).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     if (location.hash) openDialog(decodeURIComponent(location.hash.slice(1)));

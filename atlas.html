@@ -28,8 +28,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="atlas.css" />
+  <link rel="stylesheet" href="styles.css?v=406b5f4d" />
+  <link rel="stylesheet" href="atlas.css?v=0876ebb1" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo" data-i18n="a11y.skip">Pular para o conteúdo</a>
@@ -77,8 +77,11 @@
     <section class="atlas-map" aria-labelledby="mapaTitulo">
       <div class="container">
         <h2 class="sr-only" id="mapaTitulo" data-i18n="atlas.map_h">Mapa dos projetos</h2>
-        <p class="atlas-note" data-i18n="atlas.lang_note"></p>
-        <div class="atlas-levers" id="atlasLevers" role="group" data-i18n-attr="aria-label:atlas.levers" aria-label="Filtrar por alavanca"></div>
+        <p class="atlas-note" id="atlasLangNote"></p>
+        <div class="atlas-bar">
+          <label class="atlas-sector"><span class="sr-only" data-i18n="atlas.sector">Setor</span><select data-sector></select></label>
+          <div class="atlas-levers" id="atlasLevers" role="group" data-i18n-attr="aria-label:atlas.levers" aria-label="Filtrar por alavanca"></div>
+        </div>
         <div class="atlas-stage">
           <div class="atlas-canvas" id="atlasCanvas">
             <svg id="atlasSvg" aria-hidden="true"><g id="atlasLand"></g></svg>
@@ -100,10 +103,12 @@
 
     <section class="section atlas-list" id="projetos">
       <div class="container">
+        <article class="atlas-leader" id="atlasLeader" hidden></article>
         <div class="atlas-list__head">
           <h2 class="section__title" data-i18n-html="atlas.list_title">Todos os <em>projetos</em></h2>
           <div class="atlas-tools">
             <label><span class="sr-only" data-i18n="atlas.search">Buscar</span><input type="search" id="atlasSearch" data-i18n-attr="placeholder:atlas.search_ph" placeholder="Empresa, país ou tema" /></label>
+            <label><span class="sr-only" data-i18n="atlas.sector">Setor</span><select data-sector></select></label>
             <label><span class="sr-only" data-i18n="atlas.status">Estágio</span><select id="atlasStatus"></select></label>
             <label><span class="sr-only" data-i18n="atlas.sort">Ordenar</span><select id="atlasSort"></select></label>
           </div>
@@ -119,7 +124,7 @@
         <div class="atlas-method__cols">
           <div><h3 data-i18n="atlas.m1_h">Evidência</h3><p data-i18n="atlas.m1">Só entra projeto com fonte primária ou imprensa confiável. Número de emissão e de custo só aparece quando a fonte declara, e o que é projetado está escrito como projetado.</p></div>
           <div><h3 data-i18n="atlas.m2_h">Nota de governança</h3><p data-i18n="atlas.m2">Soma de cinco critérios de 0 a 10: impacto, custo, maturidade, transferibilidade e novidade. É uma leitura comparativa, não uma medida física.</p></div>
-          <div><h3 data-i18n="atlas.m3_h">Eleição do mês</h3><p data-i18n="atlas.m3">Concorrem projetos com número de emissão declarado. Anúncio sem investimento fechado aparece no mapa, mas fica fora da eleição.</p></div>
+          <div><h3 data-i18n="atlas.m3_h">Eleição do mês</h3><p data-i18n="atlas.m3">Concorrem projetos com número de emissão declarado. Fica na frente quem tem a maior nota e, no empate, a maior redução. Anúncio sem investimento fechado aparece no mapa, mas fica fora da eleição.</p></div>
         </div>
         <p class="atlas-credit" data-i18n="atlas.credit">Posições aproximadas, por município ou região. Mapa: Natural Earth. Fotos: Wikimedia Commons, com autor e licença em cada imagem; onde não há foto livre, usamos ilustração da alavanca.</p>
       </div>
@@ -159,9 +164,10 @@
     </div>
   </footer>
 
-  <script src="i18n.js"></script>
-  <script src="script.js"></script>
-  <script src="atlas.js"></script>
-  <script src="analytics.js"></script>
+  <script src="i18n.js?v=d5ef0569"></script>
+  <script src="script.js?v=1229f98a"></script>
+  <script src="atlas-base.js?v=9a23288a"></script>
+  <script src="atlas.js?v=63797e52"></script>
+  <script src="analytics.js?v=fb978070"></script>
 </body>
 </html>

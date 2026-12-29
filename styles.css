@@ -377,6 +377,30 @@ em { font-style: italic; }
 }
 .chip:hover { background: var(--orange); color: #fff; border-color: var(--orange); transform: translateY(-2px); }
 
+/* ---------- Chamada do Atlas ---------- */
+.section--atlas { background: var(--tint-sage); }
+.home-atlas { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.home-atlas .section__title { font-size: clamp(1.9rem, 3.4vw, 2.9rem); }
+.section--atlas .section__title em, .section--atlas .section__index { color: var(--petrol); }
+.home-atlas__stats { display: flex; gap: 2.4rem; margin-top: 2rem; }
+.home-atlas__stats[hidden] { display: none; }
+.home-atlas__stats div { display: flex; flex-direction: column-reverse; }
+.home-atlas__stats dd { font-size: 2rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.home-atlas__stats dt { font-size: 0.92rem; color: var(--ink-60); }
+.home-atlas .btn { margin-top: 2.2rem; }
+.home-atlas__map { display: block; background: #0e2b32; border-radius: var(--radius); padding: clamp(1rem, 2.4vw, 1.8rem); box-shadow: 0 30px 60px -34px rgba(18,56,64,0.6); position: relative; }
+.home-atlas__map img { width: 100%; height: auto; }
+.home-atlas__map span { position: absolute; inset: clamp(1rem, 2.4vw, 1.8rem); }
+.home-atlas__map i { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--lv, #fff); box-shadow: 0 0 0 2.5px #0e2b32; }
+.home-atlas__map [data-lv="eficiencia"] { --lv: #ffd166; }
+.home-atlas__map [data-lv="eletrificacao"] { --lv: #8ea6ff; }
+.home-atlas__map [data-lv="biomassa"] { --lv: #8fd694; }
+.home-atlas__map [data-lv="hidrogenio"] { --lv: #5fd6d3; }
+.home-atlas__map [data-lv="ccus"] { --lv: #fd6e2c; }
+.home-atlas__map [data-lv="circularidade"] { --lv: #eaa0d3; }
+@media (max-width: 860px) { .home-atlas { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .home-atlas .btn { width: 100%; justify-content: center; } .home-atlas__map i { width: 8px; height: 8px; margin: -4px 0 0 -4px; } }
+
 /* ---------- Parceiros (logo wall) ---------- */
 .section--partners { background: var(--paper); padding-block: clamp(3rem, 6vw, 4.5rem); border-bottom: 1px solid var(--medium-grey); }
 .partners__label { text-align: center; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); margin-bottom: 2.4rem; }

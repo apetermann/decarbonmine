@@ -1,0 +1,255 @@
+{
+ "holcim-cizkovice": {
+  "base": "8d3ce869",
+  "titulo": "Calcined clay replacing clinker at commercial scale",
+  "pais": "Czechia",
+  "local": "Čížkovice",
+  "investimento": "~CZK 1 billion (CHF 40 million), of which CZK 330 million from the Modernisation Fund",
+  "capacidade": ">115,000 t/year of local calcined clay; enables 580,000 t/year of ECOPlanet cement",
+  "transferibilidade": "Clinker substitution is probably the most replicable cement lever in Brazil, which has clay and already uses pozzolans: moderate capex, no CO2 network needed.",
+  "fonte": "Holcim, Čížkovice story (investment and 45,000 tCO2/year)",
+  "fontesExtra": [
+   "Holcim, launch release (115,000 t/year of clay; 580,000 t/year of ECOPlanet)"
+  ]
+ },
+ "onebio-paulinia": {
+  "base": "3a216e1f",
+  "titulo": "Brazil's largest biomethane plant issues its first CGOB certificates",
+  "pais": "Brazil",
+  "local": "Paulínia, São Paulo",
+  "investimento": "~R$ 450 million in approved BNDES financing (Fundo Clima + Finem); total investment not disclosed",
+  "capacidade": "Up to 225,000 m³/day of biomethane (the largest in Brazil); 71,000 CGOBs issued on 14 December 2026",
+  "transferibilidade": "A tradable certificate (CGOB) pays for the environmental attribute on top of the molecule: a design that can be replicated at large landfills close to a gas network.",
+  "fonte": "BNDES (100,700 tCO2e/year and financing) + eixos news agency (CGOBs)",
+  "fontesExtra": [
+   "eixos news agency (71,000 CGOBs issued on 14 December 2026)"
+  ]
+ },
+ "heidelberg-brevik": {
+  "base": "5559e483",
+  "titulo": "First cement plant with full-scale carbon capture",
+  "pais": "Norway",
+  "local": "Brevik",
+  "investimento": "Not disclosed in a primary source (~€421 million and an estimated cost of NOK 1,150/t according to the Global CCS Institute, a secondary source); Longship state funding",
+  "capacidade": "Designed capture capacity of ~400,000 tCO2/year (~50% of plant emissions); reported to date: >200,000 t of CO2 loaded by December 2026",
+  "transferibilidade": "Transferable only where there is a transport and storage network and a carbon price or equivalent subsidy; an estimated cost of ~€100/t does not pay for itself.",
+  "fonte": "Heidelberg Materials (designed capacity) + Brevik CCS (operation and state completion certificate, 7 May 2026)",
+  "fontesExtra": [
+   "Brevik CCS (operation, >200,000 t loaded and state completion certificate on 7 May 2026)",
+   "Global CCS Institute, facility profile (capex and estimated cost, secondary source)"
+  ],
+  "legenda": "Brevik cement plant"
+ },
+ "tata-ludhiana": {
+  "base": "fa43c51f",
+  "titulo": "100% scrap steel in an electric furnace, Tata's first in India",
+  "pais": "India",
+  "local": "Ludhiana, Punjab",
+  "investimento": "~₹3,200 crore",
+  "capacidade": "0.75 Mt/year of rebar, 100% scrap, ~50% renewable energy",
+  "transferibilidade": "What travels is an organised scrap supply plus renewable energy; where scrap is scarce or expensive, the model stumbles.",
+  "fonte": "Tata Steel, inauguration of the Ludhiana EAF"
+ },
+ "orizon-jaboatao": {
+  "base": "ee33da23",
+  "titulo": "Landfill biomethane injected into the gas network in Pernambuco",
+  "pais": "Brazil",
+  "local": "Jaboatão dos Guararapes, Pernambuco",
+  "investimento": "R$ 258 million; BNB financing (amount not disclosed)",
+  "capacidade": "110,000 m³/day of biomethane into the network; landfill receiving 3,500 t/day of waste",
+  "transferibilidade": "Proves the complete Brazilian arrangement: landfill biogas + upgrading + grid injection with ANP authorisation and development bank financing.",
+  "fonte": "Greenlane Renewables, inauguration of the biomethane hub"
+ },
+ "nucor-convent": {
+  "base": "2cf6e39a",
+  "titulo": "CCS on direct reduced iron: up to 800,000 tCO2/year stored",
+  "pais": "United States",
+  "local": "Convent, Louisiana",
+  "investimento": "Not disclosed",
+  "capacidade": "Up to 800,000 tCO2/year captured, transported and stored",
+  "transferibilidade": "'CCS as a service' model: transferable to industrial clusters with accessible storage.",
+  "fonte": "ExxonMobil, start of CCS operations at Nucor",
+  "empresa": "ExxonMobil for Nucor"
+ },
+ "riyadh-cement-orc": {
+  "base": "2243e456",
+  "titulo": "Cement plant generating power from its own waste heat (13 MW ORC)",
+  "pais": "Saudi Arabia",
+  "local": "Riyadh region",
+  "investimento": "Not disclosed",
+  "capacidade": "Six heat recovery units feeding a 13 MW ORC, ~80 GWh/year",
+  "transferibilidade": "Heat recovery in cement without water consumption (air cooling), a decisive condition in arid regions and at water-stressed plants.",
+  "fonte": "Turboden, plant start-up release"
+ },
+ "novelis-nachterstedt": {
+  "base": "c68eb8a5",
+  "titulo": "Aluminium recycling powered by the process's own waste heat",
+  "pais": "Germany",
+  "local": "Nachterstedt, Saxony-Anhalt",
+  "investimento": "~€2.6 million",
+  "capacidade": "~8.2 GWh/year from decoating heat, ~15% of the plant's demand",
+  "transferibilidade": "Small capex and payback through avoided energy: replicable at any plant with a continuous heat flow and its own power demand.",
+  "fonte": "Novelis, commissioning release",
+  "legenda": "Novelis site in Nachterstedt"
+ },
+ "fortescue-t264": {
+  "base": "cbd0501e",
+  "titulo": "240 t battery-electric mining truck enters operation in the Pilbara",
+  "pais": "Australia",
+  "local": "Eliwana mine, Pilbara",
+  "investimento": "Real Zero programme of US$6.2 billion; ARENA A$10 million for the charger",
+  "capacidade": "First electric Liebherr T 264 in operation; 10 by mid-2027, >300 by 2030; 6 MW robotic charger",
+  "transferibilidade": "Open-pit mining with expensive diesel and abundant solar is the use case that unlocks heavy electric fleets.",
+  "fonte": "Fortescue (programme, >300 by 2030, ARENA) + Liebherr (entry into operation)",
+  "fontesExtra": [
+   "Liebherr, electric T 264 enters operation"
+  ],
+  "legenda": "Cloudbreak mine, also owned by Fortescue, in the Pilbara"
+ },
+ "tianying-liaoyuan": {
+  "base": "b1a5a791",
+  "titulo": "170,000 t/year of e-methanol from green H2 and biogenic CO2",
+  "pais": "China",
+  "local": "Liaoyuan, Jilin",
+  "investimento": "Not disclosed",
+  "capacidade": "170,000 t/year of e-methanol (phase 1)",
+  "transferibilidade": "An H2 derivative with biogenic CO2 and European certification is an export route, relevant for biomass with capturable CO2.",
+  "fonte": "Carbon Recycling International, Liaoyuan start-up"
+ },
+ "verescence-mers": {
+  "base": "724e2547",
+  "titulo": "Hybrid glass furnace: up to 80% of fossil fuel replaced by electricity",
+  "pais": "France",
+  "local": "Mers-les-Bains",
+  "investimento": "€35 million (€3.8 million from France 2030 + €5 million from the EU/Normandy)",
+  "capacidade": "150 t/day; oxy-gas-electric + biogas, up to 80% fossil fuel substitution; expected reduction of >10,000 tCO2e/year",
+  "transferibilidade": "Electrified glass melting at commercial scale. Transferable where clean electricity is competitive.",
+  "fonte": "Verescence, inauguration of the hybrid furnace"
+ },
+ "holcim-lagerdorf": {
+  "base": "3d9fc55b",
+  "titulo": "German €1.978 billion CCfD for carbon capture in cement",
+  "pais": "Germany",
+  "local": "Lägerdorf, Schleswig-Holstein",
+  "investimento": "Total capex not disclosed; maximum CCfD of €1.978 billion over 15 years (not an investment)",
+  "capacidade": "Capture of up to 1.2 MtCO2/year (target capacity); 15-year CCfD (2033–2047)",
+  "transferibilidade": "A carbon contract for difference that pays per verified tonne unlocks cement CCUS without the state funding the capex. Announced without closed investment: not running until FID.",
+  "fonte": "Holcim, Lägerdorf CCfD release",
+  "legenda": "Lägerdorf cement plant"
+ },
+ "mol-szarvas": {
+  "base": "bbf543cc",
+  "titulo": "MOL's first biomethane plant, fed by agro-industrial waste",
+  "pais": "Hungary",
+  "local": "Szarvas",
+  "investimento": ">HUF 2.7 billion",
+  "capacidade": ">7 million m³/year of natural gas replaced by biomethane",
+  "transferibilidade": "Biomethane scales where there is a gas network and concentrated waste; the variable is regulation and gas price, not technology.",
+  "fonte": "MOL via Gruppo AB, inauguration in Szarvas"
+ },
+ "cnnc-xuwei": {
+  "base": "36beafdc",
+  "titulo": "Nuclear coupled to petrochemicals: coal-free industrial steam at cluster scale",
+  "pais": "China",
+  "local": "Lianyungang, Jiangsu",
+  "investimento": "Amount not disclosed by CNNC/CNNP; construction started on Phase I units 1 and 2",
+  "capacidade": "32.5 Mt/year of industrial steam + >11.5 TWh/year of maximum generation (projected) for the Lianyungang hub; 19.6 Mt CO2/year projected",
+  "transferibilidade": "First large-scale nuclear-petrochemical coupling: high-temperature industrial heat from a reactor. Low transferability in the short term.",
+  "fonte": "CNNC, official project page (projected figures); unit 2 milestone on 27 December 2026 via CGTN",
+  "fontesExtra": [
+   "World Nuclear News, CNNC seeks financing for Xuwei (same projected figures)",
+   "CGTN, progress of the Xuwei nuclear-petrochemical project (unit 2 milestone, 27 December 2026)"
+  ],
+  "legenda": "Tianwan plant, also owned by CNNC, in Lianyungang"
+ },
+ "bp-castellon": {
+  "base": "62ba35fb",
+  "titulo": "Green hydrogen inside the refinery, replacing grey",
+  "pais": "Spain",
+  "local": "Castellón de la Plana",
+  "investimento": "Total investment not disclosed; €15 million subsidy (IDAE/EU programmes)",
+  "capacidade": "25 MW electrolysis, ~2,800 t/year of green H2; renewable PPA of 170 GWh/year; ~23,000 tCO2/year avoided (expected)",
+  "transferibilidade": "Offtake inside the fence, a contracted renewable PPA and a subsidy covering part of the gap. Without a captive buyer and cheap power, the project does not close.",
+  "fonte": "bp/Iberdrola, start of operation in Castellón"
+ },
+ "delfort-tervakoski": {
+  "base": "d1a7c3c9",
+  "titulo": "Largest steam-generating heat pump in operation: 19,000 tCO2/year",
+  "pais": "Finland",
+  "local": "Tervakoski",
+  "investimento": "Not disclosed in the primary source consulted",
+  "capacidade": "12 MW thermal system (heat pump + mechanical vapour recompression), up to 20 t/h of steam, temperature lift >190°C, COP up to 2, reported availability of 98.3%; annualised CO2 savings, not an audited inventory",
+  "transferibilidade": "Industrial steam electrification proven at scale: replicable where there is continuous waste heat, steam demand and competitive clean electricity.",
+  "fonte": "Turboden, EHPA 2026 award for the delfort project (12 MW, COP up to 2, ~19,000 tCO2/year)",
+  "fontesExtra": [
+   "Renewable Energy Magazine, EHPA 2026 award"
+  ],
+  "legenda": "Tervakoski paper mill"
+ },
+ "broadwing-decatur": {
+  "base": "a0dab80e",
+  "titulo": "FID on gas cogeneration with CCS: >2 MtCO2/year projected for industry",
+  "pais": "United States",
+  "local": "Decatur, Illinois",
+  "investimento": "Multibillion (exact amount not disclosed); financing closed, permits issued and construction under way",
+  "capacidade": "~400 MW + >1.5 million lb/h of steam for ADM; projected capture of >90% of CO2, >2 Mt/year, commercial operation in 2030 (projected, not measured)",
+  "transferibilidade": "Industrial heat and power with CCS as a service, anchored in an industrial customer and on-site geology. Transferable only with characterised storage and long offtake.",
+  "fonte": "Low Carbon Infrastructure/I Squared via PRNewswire, Broadwing FID (>90% and >2 Mt/year projected)",
+  "fontesExtra": [
+   "Construction Review, financing and start of construction"
+  ]
+ },
+ "siad-querceto": {
+  "base": "abfe282b",
+  "titulo": "Agro-industrial biomethane with 15-year offtake for chemicals: 8,000 tCO2/year",
+  "pais": "Italy",
+  "local": "Querceto, Tuscany",
+  "investimento": "Not disclosed in the primary source consulted",
+  "capacidade": "2 million m3/year of biomethane + 4,000 t/year of bio-CO2; Solvay buys 24 GWh/year for 15 years; reduction projected, not measured",
+  "transferibilidade": "A farm-to-industry arrangement with long offtake and valued biogenic CO2: replicable where waste, network and industrial customer coincide.",
+  "fonte": "SIAD Group, inauguration of the biomethane and bio-CO2 plant (2 million m3/year; ~8,000 tCO2/year projected in Rosignano)",
+  "legenda": "Solvay complex in Rosignano, which buys the biomethane"
+ },
+ "heidelberg-padeswood": {
+  "base": "46056d70",
+  "titulo": "Cement CCS in the UK: 800,000 tCO2/year projected, under construction",
+  "pais": "United Kingdom",
+  "local": "Padeswood, Wales",
+  "investimento": "Not disclosed in the primary source consulted; long-lead equipment already ordered",
+  "capacidade": "Projected capture of ~800,000 tCO2/year at full capacity (~95% of emissions); completion planned for 2029 (projected, not measured)",
+  "transferibilidade": "Heidelberg's second cement plant with CCS, doubling Brevik: replicable where there is a CO2 network and carbon policy. Without accessible storage, it does not transfer.",
+  "fonte": "Heidelberg Materials UK, progress at Padeswood (800,000 t/year and ~95% projected; completion 2029)",
+  "legenda": "Padeswood cement plant"
+ },
+ "cimpor-alhandra": {
+  "base": "57b274bf",
+  "titulo": "Kiln 7 upgrade in Alhandra: potential 190,000 tCO2/year",
+  "pais": "Portugal",
+  "local": "Alhandra, Vila Franca de Xira",
+  "investimento": "~€87.7 million, with €15 million from Portugal's PRR",
+  "capacidade": "Upgraded Kiln 7, efficient vertical mill, new clinker cooler; −16 GWh/year and thermal substitution expected to rise from 50% to 80%; estimated potential, projected, not measured",
+  "transferibilidade": "Retrofit of an existing kiln with no new plant or CO2 network; depends on licensed co-processable waste and capital for modernisation.",
+  "fonte": "CIMPOR, completion of investments in Alhandra and Souselas (Alhandra: €87.7 million, −16 GWh/year, potential of ~190,000 tCO2/year)"
+ },
+ "basf-ludwigshafen": {
+  "base": "82ceac7a",
+  "titulo": "54 MW electric boiler at BASF: up to 25,000 tCO2/year avoided (projected)",
+  "pais": "Germany",
+  "local": "Ludwigshafen, Rhineland-Palatinate",
+  "investimento": "Total capex not disclosed; CCfD of up to ~€116 million (not an investment)",
+  "capacidade": "54 MW e-boiler, up to 130,000 t/year of CO2-free steam, flexible operation; construction planned for Q1 2027; reduction projected, not measured. Announced without closed investment: not running for now",
+  "transferibilidade": "Flexible electrified industrial steam for chemical hubs with a shared network; without a CCfD or cheap electricity, the operating cost does not close.",
+  "fonte": "BASF, funding approval for the Ludwigshafen electric boiler (54 MW, up to 130,000 t/year of steam, up to 25,000 tCO2/year)",
+  "legenda": "BASF complex in Ludwigshafen"
+ },
+ "h2-hub-bergla": {
+  "base": "c595ed9e",
+  "titulo": "Green H2 for tungsten metallurgy: up to 8,500 tCO2/year (projected)",
+  "pais": "Austria",
+  "local": "Bergla, Styria",
+  "investimento": "~€25 million; federal support for 10 years from 2027 (amount not disclosed in the source)",
+  "capacidade": "5 MW electrolysis under construction, up to 750 t/year of green H2 from 2027 for Wolfram, direct pipeline of ~1 km; savings projected, not measured",
+  "transferibilidade": "Captive industrial customer nearby and own renewable generation: an arrangement that closes at small scale for metallurgy using H2 as a reductant.",
+  "fonte": "Energie Steiermark, start of construction of H2-Hub Bergla (€25 million, 5 MW, up to 750 t/year of H2 and 8,500 tCO2/year)"
+ }
+}

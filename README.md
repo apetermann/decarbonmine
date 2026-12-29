@@ -9,9 +9,13 @@ Site estático (HTML/CSS/JS), bilíngue (PT-BR / EN), publicado via **GitHub Pag
 index.html            Home (hero em vídeo, problema, parceiros, vídeo de marca, flywheel, CTA)
 solucao.html          Solução — plataforma, pilares e frentes de atuação
 como-atuamos.html     Como Atuamos — 4 camadas + flywheel
-atlas.html            Atlas: mapa interativo e lista de projetos (atlas.js, atlas.css)
+atlas.html            Atlas: mapa interativo e lista de projetos (atlas.js, atlas-base.js, atlas.css)
 atlas/projetos.json   Dados do Atlas, atualizados pela rotina diária
+atlas/projetos.en.json  Traduções dos projetos para o inglês
 atlas/mapa.json       Contornos dos países (Natural Earth, domínio público)
+atlas/<id>.html       Uma página por projeto (gerada, não editar à mão)
+atlas/img/            Imagem de compartilhamento de cada projeto (gerada)
+tools/gerar_atlas.py  Gera as páginas, o sitemap, o mapa da home e a versão dos arquivos
 contato.html          Contato — formulário funcional
 privacidade.html      Política de Privacidade (LGPD)
 404.html              Página de erro
@@ -24,6 +28,20 @@ analytics.js          Analytics + consentimento (privacy-first, desativado por p
 robots.txt · sitemap.xml · site.webmanifest
 assets/               Logos, vídeos, poster, OG image, favicons, logos de parceiros
 ```
+
+## Atualizar o Atlas
+
+Depois de mudar `atlas/projetos.json`, `atlas/projetos.en.json` ou qualquer CSS/JS, rodar na raiz:
+
+```bash
+python tools/gerar_atlas.py             # páginas, sitemap, mapa da home e ?v= dos arquivos
+python tools/gerar_atlas.py --imagens   # também as imagens de compartilhamento (Chrome ou Edge, e Pillow)
+```
+
+O script avisa quais projetos estão sem tradução atual e mostra o valor de `base` a usar em
+`projetos.en.json`. Sem tradução atual, o projeto aparece em português na versão em inglês.
+A rotina que atualiza o Atlas deve rodar esse comando antes do commit; sem isso, o projeto novo
+aparece no mapa e na lista, mas fica sem página própria.
 
 ## Configuração necessária
 
