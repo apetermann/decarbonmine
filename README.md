@@ -42,8 +42,10 @@ python tools/gerar_atlas.py --imagens   # também as imagens de compartilhamento
 
 O script avisa quais projetos estão sem tradução atual e mostra o valor de `base` a usar em
 `projetos.en.json`. Sem tradução atual, o projeto aparece em português na versão em inglês.
-A rotina que atualiza o Atlas deve rodar esse comando antes do commit; sem isso, o projeto novo
-aparece no mapa e na lista, mas fica sem página própria.
+
+No GitHub isso é automático: `.github/workflows/atlas.yml` roda o script a cada mudança na `main` e
+publica o resultado. A rotina diária grava só `projetos.json`, `projetos.en.json` e `condicoes.json`,
+e confere os três com `python tools/gerar_atlas.py --conferir`.
 
 ## Configuração necessária
 

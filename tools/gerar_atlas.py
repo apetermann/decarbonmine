@@ -4,8 +4,13 @@
     python tools/gerar_atlas.py --imagens   também a imagem de compartilhamento de cada projeto
                                             (precisa de Chrome ou Edge e de Pillow)
 
+    python tools/gerar_atlas.py --conferir  só confere os dados; termina com erro se faltar algo
+    python tools/gerar_atlas.py --bases     mostra o valor de "base" de cada tradução que falta
+
+No GitHub, .github/workflows/atlas.yml roda este script a cada mudança de dados na main.
+
 As traduções ficam em atlas/projetos.en.json. Quando o texto em português muda, a
-tradução deixa de valer e o script avisa; --bases mostra o novo valor de "base".
+tradução deixa de valer e o script avisa.
 """
 import hashlib
 import html
@@ -338,6 +343,9 @@ def images(projects):
     if not exe:
         sys.exit("Chrome ou Edge não encontrado.")
     (ATLAS / "img").mkdir(exist_ok=True)
+    record = ATLAS / "img" / "versoes.json"
+    done = json.loads(read(record)) if record.exists() else {}
+    current = {}
 
     def one(p):
         n = "" if p["tco2e"] is None else (f'<p class="n">{p["tco2e"]:,}'.replace(",", ".") + f'<small>{e(PT["projected" if projected(p) else "per_year"])}</small></p>')
@@ -347,6 +355,10 @@ main{{padding:56px 48px 52px 60px;display:flex;flex-direction:column}}img{{heigh
 .w{{font-size:25px;color:#b5c4c4;line-height:1.35}}.n{{font-size:46px;font-weight:700;margin-top:26px;letter-spacing:-.02em}}.n small{{display:block;font-size:22px;font-weight:500;letter-spacing:0;color:#c7edc2}}.m{{width:440px;height:630px;object-fit:cover}}</style>
 <main><img src="{(ROOT / "assets/logo-full-light.png").as_uri()}"><h1>{e(p["titulo"])}</h1><p class="w">{e(p["empresa"])}<br>{e(p["local"])}, {e(p["pais"])}</p>{n}</main>
 <img class="m" src="{(ATLAS / "mapas" / (p["id"] + ".svg")).as_uri()}">'''
+        key = hashlib.sha256((doc.replace(ROOT.as_uri(), "") + read(ATLAS / "mapas" / f'{p["id"]}.svg')).encode()).hexdigest()[:12]
+        current[p["id"]] = key
+        if done.get(p["id"]) == key and (ATLAS / "img" / f'{p["id"]}.jpg').exists():
+            return
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             src, png = Path(tmp, "p.html"), Path(tmp, "p.png")
             src.write_text(doc, encoding="utf-8")
@@ -357,29 +369,61 @@ main{{padding:56px 48px 52px 60px;display:flex;flex-direction:column}}img{{heigh
 
     with ThreadPoolExecutor(4) as ex:
         list(ex.map(one, projects))
+    write(record, json.dumps(dict(sorted(current.items())), indent=1) + "\n")
+
+
+def check(projects, all_tr, conditions):
+    """Problemas de estrutura (impedem gerar) e pendências (o site funciona, mas incompleto)."""
+    broken, pending = [], []
+    ids = [p.get("id", "") for p in projects]
+    keys = set(conditions["condicoes"]) | {"nuclear"}
+    for p in projects:
+        i = p.get("id", "")
+        if not re.fullmatch(r"[a-z0-9-]+", i) or i == "index" or ids.count(i) > 1:
+            broken.append(f"id inválido ou repetido: {i!r}")
+            continue
+        lost = [f for f in FIELDS + ["setor", "alavanca", "status", "fonteUrl", "fonteData", "nota", "lat", "lon", "paisIso"] if p.get(f) in (None, "")]
+        if lost or "tco2e" not in p:
+            broken.append(f"{i}: faltam campos {lost or ['tco2e']}")
+            continue
+        if p["alavanca"] not in LEVER or p["status"] not in ("operando", "em_construcao", "anunciado") or "se_" + p["setor"] not in PT:
+            broken.append(f"{i}: alavanca, status ou setor fora da lista")
+        if not all(u.startswith("https://") for u in [p["fonteUrl"], *(x[1] for x in p.get("fontesExtra") or [])]):
+            broken.append(f"{i}: fonte sem https")
+        t = all_tr.get(i, {})
+        if t.get("base") != stamp(p):
+            pending.append(f"{i}: sem tradução atual (base {stamp(p)})")
+        elif [f for f in FIELDS if f != "empresa" and not t.get(f)] or len(t.get("fontesExtra") or []) != len(p.get("fontesExtra") or []):
+            pending.append(f"{i}: tradução incompleta")
+        why = conditions["projetos"].get(i)
+        if not why:
+            pending.append(f"{i}: fora do mapa dos porquês (atlas/condicoes.json)")
+        text = "|".join(p[f] for f in ("titulo", "transferibilidade", "capacidade", "investimento"))
+        for k, quote in (why or {}).items():
+            if k not in keys:
+                broken.append(f"{i}: condição desconhecida {k!r}")
+            if not quote or quote not in text:
+                pending.append(f'{i}: trecho de {k} não está na ficha: "{quote}"')
+    return broken, pending
 
 
 def main():
     data = json.loads(read(ATLAS / "projetos.json"))
     projects = data["projetos"]
-    for p in projects:
-        if not re.fullmatch(r"[a-z0-9-]+", p["id"]) or p["id"] == "index":
-            sys.exit(f'id inválido: {p["id"]}')
     all_tr = json.loads(read(ATLAS / "projetos.en.json"))
-    tr = {p["id"]: all_tr[p["id"]] for p in projects if all_tr.get(p["id"], {}).get("base") == stamp(p)}
-    for p in projects:
-        if p["id"] not in tr:
-            print(f'Sem tradução atual: {p["id"]} (base {stamp(p)})')
-    conditions = json.loads(read(ATLAS / "condicoes.json"))["projetos"]
-    for p in projects:
-        text = "|".join(p[f] for f in ("titulo", "transferibilidade", "capacidade", "investimento"))
-        if p["id"] not in conditions:
-            print(f'Fora do mapa dos porquês: {p["id"]} (incluir em atlas/condicoes.json)')
-        for k, quote in conditions.get(p["id"], {}).items():
-            if quote not in text:
-                print(f'Trecho não encontrado: {p["id"]}, {k}: "{quote}"')
+    broken, pending = check(projects, all_tr, json.loads(read(ATLAS / "condicoes.json")))
+    for m in broken:
+        print("ERRO", m)
+    for m in pending:
+        print("PENDENTE", m)
+    if broken:
+        sys.exit(2)
+    if "--conferir" in sys.argv:
+        print(f"{len(projects)} projetos conferidos.")
+        sys.exit(1 if pending else 0)
     if "--bases" in sys.argv:
         return
+    tr = {p["id"]: all_tr[p["id"]] for p in projects if all_tr.get(p["id"], {}).get("base") == stamp(p)}
     local_maps(projects)
     if "--imagens" in sys.argv:
         images(projects)

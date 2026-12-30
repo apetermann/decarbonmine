@@ -1,0 +1,50 @@
+name: Gera o Atlas
+
+# A cada mudança de dados, estilos ou scripts na main, gera as páginas de projeto,
+# os mapas, as imagens de compartilhamento, o sitemap e a versão dos arquivos.
+# O commit feito aqui não dispara o fluxo de novo.
+on:
+  push:
+    branches: [main]
+    paths:
+      - atlas/projetos.json
+      - atlas/projetos.en.json
+      - atlas/condicoes.json
+      - tools/gerar_atlas.py
+      - "*.js"
+      - "*.css"
+      - "*.html"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: gera-atlas
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Gera páginas, mapas e imagens
+        run: |
+          pip install --quiet --disable-pip-version-check pillow || true
+          python3 tools/gerar_atlas.py --imagens || {
+            echo "::warning::Imagens não geradas; seguindo só com páginas e mapas"
+            python3 tools/gerar_atlas.py
+          }
+      - name: Publica o que mudou
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A -- '*.html' sitemap.xml atlas
+          if git diff --cached --quiet; then echo "Nada a publicar"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Atlas: páginas, mapas e imagens gerados"
+          git pull --rebase --quiet origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
