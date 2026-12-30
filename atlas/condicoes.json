@@ -1,0 +1,144 @@
+{
+ "_leia": "Condições em que cada projeto se apoiou, com o trecho de projetos.json que sustenta cada uma. A ordem de \"condicoes\" é a posição no desenho. tools/gerar_atlas.py avisa quando falta um projeto ou quando um trecho deixou de existir.",
+ "condicoes": [
+  "cliente",
+  "apoio",
+  "co2",
+  "residuo",
+  "regra",
+  "gas",
+  "coproc",
+  "argila",
+  "sucata",
+  "diesel",
+  "calor",
+  "vapor",
+  "eletricidade"
+ ],
+ "projetos": {
+  "holcim-cizkovice": {
+   "argila": "argila calcinada local",
+   "apoio": "CZK 330 mi do Fundo de Modernização"
+  },
+  "onebio-paulinia": {
+   "residuo": "aterros grandes",
+   "gas": "perto de rede de gás",
+   "regra": "Certificado negociável (CGOB)",
+   "apoio": "financiamento BNDES"
+  },
+  "heidelberg-brevik": {
+   "co2": "rede de transporte/armazenamento",
+   "apoio": "financiamento estatal Longship"
+  },
+  "tata-ludhiana": {
+   "sucata": "oferta organizada de sucata",
+   "eletricidade": "energia renovável"
+  },
+  "orizon-jaboatao": {
+   "residuo": "biogás de aterro",
+   "gas": "injeção em rede",
+   "regra": "autorização ANP",
+   "apoio": "financiamento de banco de desenvolvimento"
+  },
+  "nucor-convent": {
+   "co2": "armazenamento acessível"
+  },
+  "riyadh-cement-orc": {
+   "calor": "Recuperação de calor"
+  },
+  "novelis-nachterstedt": {
+   "calor": "fluxo térmico contínuo"
+  },
+  "fortescue-t264": {
+   "diesel": "diesel caro",
+   "eletricidade": "solar abundante",
+   "apoio": "ARENA A$10 mi"
+  },
+  "tianying-liaoyuan": {
+   "residuo": "biomassa com CO2 capturável",
+   "eletricidade": "H2 verde",
+   "regra": "certificação europeia"
+  },
+  "verescence-mers": {
+   "eletricidade": "eletricidade limpa competitiva",
+   "apoio": "France 2030"
+  },
+  "holcim-lagerdorf": {
+   "co2": "Captura de até 1,2 MtCO2/ano",
+   "apoio": "Contrato por diferença de carbono"
+  },
+  "mol-szarvas": {
+   "residuo": "resíduo concentrado",
+   "gas": "rede de gás",
+   "regra": "regulação e preço do gás"
+  },
+  "cnnc-xuwei": {
+   "vapor": "32,5 Mt/ano de vapor industrial",
+   "nuclear": "calor industrial de alta temperatura vindo de reator"
+  },
+  "bp-castellon": {
+   "cliente": "Offtake dentro da cerca",
+   "eletricidade": "PPA renovável contratado",
+   "apoio": "subsídio cobrindo parte do gap"
+  },
+  "delfort-tervakoski": {
+   "calor": "calor residual contínuo",
+   "vapor": "demanda de vapor",
+   "eletricidade": "eletricidade limpa competitiva"
+  },
+  "broadwing-decatur": {
+   "cliente": "ancorado em cliente industrial",
+   "co2": "armazenamento caracterizado"
+  },
+  "siad-querceto": {
+   "residuo": "resíduo, rede e cliente industrial coincidem",
+   "gas": "resíduo, rede e cliente industrial coincidem",
+   "cliente": "offtake longo"
+  },
+  "heidelberg-padeswood": {
+   "co2": "rede de CO2",
+   "apoio": "política de carbono"
+  },
+  "cimpor-alhandra": {
+   "coproc": "resíduo coprocessável licenciado",
+   "apoio": "PRR português"
+  },
+  "basf-ludwigshafen": {
+   "vapor": "Vapor industrial eletrificado flexível",
+   "eletricidade": "eletricidade barata",
+   "apoio": "sem CCfD"
+  },
+  "h2-hub-bergla": {
+   "cliente": "Cliente industrial cativo próximo",
+   "eletricidade": "geração renovável própria",
+   "apoio": "apoio federal por 10 anos"
+  },
+  "moeve-huelva": {
+   "cliente": "offtake cativo",
+   "eletricidade": "eletricidade renovável competitiva",
+   "apoio": "subsídio de capital"
+  },
+  "3knt-lunderskov": {
+   "residuo": "esterco e resíduos agrícolas",
+   "co2": "armazenamento acessível",
+   "regra": "crédito de remoção"
+  },
+  "stellantis-trnava": {
+   "residuo": "cavaco sustentável local",
+   "vapor": "demanda térmica contínua"
+  },
+  "covestro-tarragona": {
+   "calor": "Recuperação de calor de turbina a gás",
+   "vapor": "demanda contínua de vapor",
+   "apoio": "apoio da ACCIÓ"
+  },
+  "lafarge-martres-tolosane": {
+   "co2": "só transfere com geologia, rede",
+   "apoio": "preço de carbono ou subsídio equivalente"
+  },
+  "comgas-beiersdorf": {
+   "gas": "biometano injetado na rede",
+   "regra": "Desenho regulatório"
+  }
+ }
+}

@@ -60,7 +60,7 @@ def dictionaries():
     """Lê as chaves atlas.* de i18n.js, para não repetir os textos aqui."""
     src = read(ROOT / "i18n.js")
     cut = src.index('"atlas.lang_note"', src.index('"atlas.lang_note"') + 1)
-    start = src.rindex('"atlas.sector"', 0, cut)
+    start = src.rindex('"atlas.w_index"', 0, cut)
     out = []
     for part in (src[:start], src[start:]):
         out.append({k: json.loads(v) for k, v in re.findall(r'"atlas\.(\w+)":\s*("(?:[^"\\]|\\.)*")', part)})
@@ -370,6 +370,14 @@ def main():
     for p in projects:
         if p["id"] not in tr:
             print(f'Sem tradução atual: {p["id"]} (base {stamp(p)})')
+    conditions = json.loads(read(ATLAS / "condicoes.json"))["projetos"]
+    for p in projects:
+        text = "|".join(p[f] for f in ("titulo", "transferibilidade", "capacidade", "investimento"))
+        if p["id"] not in conditions:
+            print(f'Fora do mapa dos porquês: {p["id"]} (incluir em atlas/condicoes.json)')
+        for k, quote in conditions.get(p["id"], {}).items():
+            if quote not in text:
+                print(f'Trecho não encontrado: {p["id"]}, {k}: "{quote}"')
     if "--bases" in sys.argv:
         return
     local_maps(projects)

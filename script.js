@@ -106,6 +106,12 @@
         if (!box.value) box.value = A.t("contact_msg").replace("{t}", p.titulo).replace("{e}", p.empresa).replace("{l}", p.pais) + "\n\n";
       }).catch(function () {});
     }
+    /* Vindo do mapa dos porquês (contato.html?tenho=a,b): a mensagem lista as condições marcadas */
+    var tenho = (/[?&]tenho=([a-z0-9,]+)/.exec(location.search) || [])[1], msg = form.querySelector("#cMessage");
+    if (tenho && window.DCMatlas && !msg.value) {
+      var nomes = tenho.split(",").map(function (k) { return window.DCMatlas.t("c_" + k); }).filter(function (n) { return n.indexOf("atlas.") !== 0 && n.indexOf("c_") !== 0; });
+      if (nomes.length) { msg.value = window.DCMatlas.t("w_msg").replace("{c}", nomes.join(", ").toLowerCase().replace(/co₂/g, "CO₂")) + "\n\n"; fromProject = "condicoes: " + tenho; }
+    }
     var statusEl = form.querySelector(".form__status");
     var submitBtn = form.querySelector(".form__submit");
     var submitLabel = submitBtn ? submitBtn.querySelector("[data-i18n]") : null;

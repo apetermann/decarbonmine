@@ -252,5 +252,72 @@
   "capacidade": "5 MW electrolysis under construction, up to 750 t/year of green H2 from 2027 for Wolfram, direct pipeline of ~1 km; savings projected, not measured",
   "transferibilidade": "Captive industrial customer nearby and own renewable generation: an arrangement that closes at small scale for metallurgy using H2 as a reductant.",
   "fonte": "Energie Steiermark, start of construction of H2-Hub Bergla (€25 million, 5 MW, up to 750 t/year of H2 and 8,500 tCO2/year)"
+ },
+ "moeve-huelva": {
+  "base": "fd1dd4b3",
+  "titulo": "300 MW green H2 under construction in Huelva: ~250,000 tCO2/year avoided (projected)",
+  "pais": "Spain",
+  "local": "Palos de la Frontera, Huelva",
+  "investimento": "More than €1 billion jointly, incl. infrastructure; €304 million in Spanish/NextGenerationEU support (for the valley's 405 MW)",
+  "capacidade": "300 MW electrolysis (option for +105 MW), ~45,000 t/year of renewable H2 for fuels and industry. Projected emissions figure",
+  "transferibilidade": "Port hub with captive refining and fuels offtake, capital subsidy and cheap renewables; replicable where there is an industrial anchor and competitive renewable power.",
+  "fonte": "Moeve, start of construction of Onuba: confirms 300 MW, >€1 billion, ~45,000 t H2/year and ~250,000 tCO2/year avoided (projected)"
+ },
+ "3knt-lunderskov": {
+  "base": "76c729e2",
+  "titulo": "Biomethane with BECCS from day one: 30,000 tCO2/year to be stored from 2028 (projected)",
+  "pais": "Denmark",
+  "local": "Lunderskov, South Jutland",
+  "investimento": "Value not disclosed; FID in November 2026 and construction under way, according to the primary source",
+  "capacidade": "25 million Nm3/year of biomethane from up to 900,000 t/year of manure and agricultural residues; biogenic CO2 captured, liquefied and stored at Greensand. Removal projected from 2028",
+  "transferibilidade": "Every biogas upgrading plant has a stream of almost pure biogenic CO2: capturing and storing it is a replicable layer where there is accessible storage and removal credits.",
+  "fonte": "Inherit Carbon Solutions, biogenic CO2 offtake agreement: confirms FID, construction under way, 25 million Nm3/year and 30,000 tCO2/year from 2028 (projected)"
+ },
+ "stellantis-trnava": {
+  "base": "96d7d965",
+  "titulo": "Wood chip boilers in operation cut an expected ~10,000 tCO2/year (projected)",
+  "pais": "Slovakia",
+  "local": "Trnava",
+  "investimento": "€17.5 million, invested by Engie Services",
+  "capacidade": "9 MW wood chip boilers; target of cutting ~50% of the site's natural gas; Engie operates the heating for 15 years. Projected emissions figure",
+  "transferibilidade": "Biomass heat-as-a-service replicates where there are sustainable local wood chips and constant heat demand; the risk is fuel price and sustainability.",
+  "fonte": "Bioenergy Insight, start-up of the Trnava boilers: confirms operation, 9 MW, €17.5 million and ~10,000 tCO2/year expected (projected)"
+ },
+ "covestro-tarragona": {
+  "base": "b5619378",
+  "titulo": "Heat recovery boiler running in Tarragona: estimated 5,380 tCO2/year in the MDI SUSTAIN project",
+  "pais": "Spain",
+  "local": "Tarragona, Catalonia",
+  "investimento": "€51 million is the total investment in the MDI SUSTAIN project, not the boiler alone; support from ACCIÓ",
+  "capacidade": "Boiler recovering heat from gas turbine exhaust, running since 20 October 2026; +27% steam, −2.5 million m3/year of gas (~10% of consumption). Estimated emissions figure for MDI SUSTAIN as a whole",
+  "transferibilidade": "Gas turbine heat recovery replicates in chemicals with constant steam demand; payback through avoided gas.",
+  "fonte": "Diari Més, Covestro's new heat recovery boiler: confirms an estimated 5,380 tCO2/year in MDI SUSTAIN",
+  "fontesExtra": [
+   "Química y Sociedad, Covestro boiler (running since 20 October 2026, +27% steam, avoided gas and €51 million for MDI SUSTAIN)"
+  ]
+ },
+ "lafarge-martres-tolosane": {
+  "base": "84fea804",
+  "titulo": "Cement CCS announced in France: 700,000 tCO2/year from 2032 (projected, no FID)",
+  "pais": "France",
+  "local": "Martres-Tolosane, Haute-Garonne",
+  "investimento": "€600 million planned, not closed; support from the EU Innovation Fund (value not detailed in the source)",
+  "capacidade": "Electric cryogenic capture + ~35 km pipeline + storage in a saline aquifer in Haut Comminges. Projected emissions figure from 2032; investment decision expected in 2030",
+  "transferibilidade": "Cement CCS with onshore storage over a short distance; transfers only with geology, a network and a carbon price or equivalent subsidy.",
+  "fonte": "World Cement, preliminary consultation on CapCO2mminges: confirms €600 million planned, 700,000 tCO2/year from 2032 (projected) and investment decision in 2030"
+ },
+ "comgas-beiersdorf": {
+  "base": "29efccb3",
+  "titulo": "First biomethane under the Mercado Cativo Verde: estimated 868 tCO2/year",
+  "pais": "Brazil",
+  "local": "Itatiba, São Paulo",
+  "investimento": "Value and volume not disclosed; no new capex (existing grid): announcement without a disclosed closed investment",
+  "capacidade": "Biomethane + environmental attribute straight from the gas distributor to the Itatiba (SP) boiler, with no free market contract and no new works. Estimated emissions figure; contract signed",
+  "transferibilidade": "Regulatory design replicable where biomethane is injected into the grid; small absolute impact, the value lies in the market.",
+  "fonte": "ABEGÁS/Eixos, first Mercado Cativo Verde contract: confirms contract and estimated 868 tCO2/year",
+  "fontesExtra": [
+   "Agência iNFRA, Comgás-Beiersdorf agreement (boiler and use of the existing grid)",
+   "Brasil Inovador, biomethane at Beiersdorf in Itatiba (no interconnection works or boiler changes)"
+  ]
  }
 }

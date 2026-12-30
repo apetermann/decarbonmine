@@ -9,10 +9,11 @@ Site estático (HTML/CSS/JS), bilíngue (PT-BR / EN), publicado via **GitHub Pag
 index.html            Home (hero em vídeo, problema, parceiros, vídeo de marca, flywheel, CTA)
 solucao.html          Solução — plataforma, pilares e frentes de atuação
 como-atuamos.html     Como Atuamos — 4 camadas + flywheel
-atlas.html            Atlas: mapa interativo e lista de projetos (atlas.js, atlas-base.js, atlas.css)
+atlas.html            Atlas: mapa interativo e lista de projetos (atlas.js, atlas-base.js, atlas-porques.js, atlas.css)
 atlas/projetos.json   Dados do Atlas, atualizados pela rotina diária
 atlas/projetos.en.json  Traduções dos projetos para o inglês
 atlas/mapa.json       Contornos dos países (Natural Earth, domínio público)
+atlas/condicoes.json  Condições em que cada projeto se apoia, com o trecho que as sustenta (mapa dos porquês)
 atlas/<id>.html       Uma página por projeto (gerada, não editar à mão)
 atlas/mapas/          Mapa do local de cada projeto, usado quando não há foto (gerado)
 atlas/img/            Imagem de compartilhamento de cada projeto (gerada)
