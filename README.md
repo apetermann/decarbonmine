@@ -47,6 +47,9 @@ No GitHub isso é automático: `.github/workflows/atlas.yml` roda o script a cad
 publica o resultado. A rotina diária grava só `projetos.json`, `projetos.en.json` e `condicoes.json`,
 e confere os três com `python tools/gerar_atlas.py --conferir`.
 
+Todo dia às 9h, `.github/workflows/confere-atlas.yml` confere se os dados estão completos e se todas as
+páginas abrem. Se algo faltar, a execução falha e o GitHub avisa por e-mail.
+
 ## Configuração necessária
 
 Dois pontos para o site ficar 100% operacional (1 linha cada):

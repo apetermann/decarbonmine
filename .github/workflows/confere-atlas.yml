@@ -1,0 +1,22 @@
+name: Confere o Atlas
+
+# Todo dia às 9h de Brasília, depois das rotinas das 7h41 e das 8h20.
+# Só lê: não altera nada. Se falhar, o GitHub avisa por e-mail.
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Confere dados e páginas no ar
+        run: bash tools/conferir_diaria.sh
