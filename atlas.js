@@ -88,10 +88,34 @@
   }
   function byRecent(a, b) { return b.incluidoEm.localeCompare(a.incluidoEm) || String(b.fonteData).localeCompare(String(a.fonteData)); }
 
+  /* ---------- Cruzamento solução x setor: conta sempre todos os projetos ---------- */
+  function renderCross() {
+    var most = 1, filled = 0, count = {};
+    projects.forEach(function (p) { var k = p.alavanca + "|" + p.setor; (count[k] = count[k] || []).push(p); });
+    Object.keys(count).forEach(function (k) { filled++; most = Math.max(most, count[k].length); });
+    function btn(l, s, body, name) {
+      return '<button type="button" data-x="' + l + "|" + s + '" aria-pressed="' + (state.lever === l && state.sector === s) + '"' + (name ? ' aria-label="' + name + '"' : "") + ">" + body + "</button>";
+    }
+    function sum(f) { return projects.filter(f).length; }
+    $("cruzLede").textContent = t("x_lede").replace("{a}", filled).replace("{b}", LEVERS.length * SECTORS.length);
+    $("cruzTabela").innerHTML = '<table class="cruz__table"><thead><tr><th scope="col" class="cruz__corner">' + t("x_lever") + "</th>" +
+      SECTORS.map(function (s) { return '<th scope="col">' + btn("", s, "<span>" + t("se_" + s) + "</span>") + "</th>"; }).join("") + '<th scope="col" class="cruz__sum">' + t("x_total") + "</th></tr></thead><tbody>" +
+      LEVERS.map(function (l) {
+        return '<tr data-lv="' + l + '"><th scope="row">' + btn(l, "", "<i></i><span>" + t("a_" + l) + "</span>") + "</th>" + SECTORS.map(function (s) {
+          var ps = count[l + "|" + s];
+          if (!ps) return '<td><span class="sr-only">0</span></td>';
+          var marks = STATUS.map(function (st) { return ps.filter(function (p) { return p.status === st; }).map(function () { return '<i class="cz cz--' + st + '"></i>'; }).join(""); }).join("");
+          var name = t("a_" + l) + ", " + t("se_" + s) + ": " + ps.length + " " + t(ps.length === 1 ? "count1" : "count");
+          return '<td style="--n:' + Math.round(26 + 54 * (most > 1 ? (ps.length - 1) / (most - 1) : 1)) + '%">' + btn(l, s, "<b>" + ps.length + '</b><span class="cruz__marks" aria-hidden="true">' + marks + "</span>", name) + "</td>";
+        }).join("") + '<td class="cruz__sum">' + sum(function (p) { return p.alavanca === l; }) + "</td></tr>";
+      }).join("") + '</tbody><tfoot><tr><th scope="row">' + t("x_total") + "</th>" + SECTORS.map(function (s) { return "<td>" + sum(function (p) { return p.setor === s; }) + "</td>"; }).join("") + '<td class="cruz__sum">' + projects.length + "</td></tr></tfoot></table>";
+  }
+
   /* ---------- Cartões ---------- */
   function renderGrid() {
     var list = visible().sort(state.sort === "impact" ? function (a, b) { return (b.tco2e || 0) - (a.tco2e || 0); } : state.sort === "score" ? function (a, b) { return b.nota - a.nota; } : byRecent);
-    $("atlasCount").textContent = list.length ? list.length + " " + t(list.length === 1 ? "count1" : "count") : "";
+    var active = [state.lever && t("a_" + state.lever), state.sector && t("se_" + state.sector), state.status && t("s_" + state.status)].filter(Boolean);
+    $("atlasCount").innerHTML = list.length ? list.length + " " + t(list.length === 1 ? "count1" : "count") + (active.length ? ": " + active.join(", ") : "") + (active.length || state.q ? ' <button type="button" class="atlas-link" data-clear>' + t("clear") + "</button>" : "") : "";
     var g = $("atlasGrid");
     g.innerHTML = list.length ? list.map(function (p) {
       return '<article class="atlas-card">' + media(p) + '<div class="atlas-card__body">' + tag(p) + '<h3><a data-open="' + esc(p.id) + '" href="' + href(p) + '">' + txt(p.titulo) + "</a></h3>" + place(p) + replica(p) + figure(p) + "</div></article>";
@@ -229,10 +253,10 @@
   function refresh() {
     if (state.sel && !matches(byId[state.sel])) state.sel = null;
     state.group = null;
-    renderLevers(); renderGrid(); renderPanel(); renderPins();
+    renderLevers(); renderCross(); renderGrid(); renderPanel(); renderPins();
   }
   document.addEventListener("click", function (e) {
-    var el = e.target.closest ? e.target.closest("[data-open],[data-sel],[data-back],[data-close],[data-map],[data-clear],[data-l],[data-r],[data-src],[data-copy],[data-cta]") : null;
+    var el = e.target.closest ? e.target.closest("[data-open],[data-sel],[data-back],[data-close],[data-map],[data-clear],[data-x],[data-l],[data-r],[data-src],[data-copy],[data-cta]") : null;
     if (e.target === dialog) { dialog.close(); return; }
     if (!el) return;
     var g = function (a) { return el.getAttribute(a); };
@@ -255,6 +279,13 @@
       canvas.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     }
     else if (el.hasAttribute("data-clear")) { clearFilters(); }
+    else if (el.hasAttribute("data-x")) {
+      var x = g("data-x"), v = x.split("|"), off = el.getAttribute("aria-pressed") === "true";
+      state.lever = off ? "" : v[0]; state.sector = off ? "" : v[1]; state.status = state.q = ""; $("atlasSearch").value = "";
+      renderSelects(); refresh();
+      $("cruzTabela").querySelector('[data-x="' + x + '"]').focus({ preventScroll: true });
+      if (!off) { track("atlas_cruzamento", { alavanca: v[0], setor: v[1] }); $("listaTopo").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+    }
     else if (el.hasAttribute("data-l")) {
       state.lever = g("data-l"); refresh();
       var b = $("atlasLevers").querySelector('[data-l="' + state.lever + '"]'); if (b) b.focus({ preventScroll: true });
@@ -316,7 +347,7 @@
     projects = raw.map(function (p) { return A.localize(p, tr); });
     projects.forEach(function (p) { p.xy = A.project(p.lat, p.lon); byId[p.id] = p; });
     $("atlasLangNote").textContent = en() && projects.some(function (p) { return !p.traduzido; }) ? t("lang_note") : "";
-    renderStats(); renderLeader(); renderSelects(); renderRegions(); renderLevers(); renderGrid(); renderPanel(); paint();
+    renderStats(); renderLeader(); renderSelects(); renderRegions(); renderLevers(); renderCross(); renderGrid(); renderPanel(); paint();
     if (dialog.open) openDialog(dialog.getAttribute("data-id"));
   }
 

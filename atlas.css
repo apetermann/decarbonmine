@@ -255,7 +255,40 @@ a.atlas-btn { display: inline-block; text-align: center; }
 .projeto-more { background: var(--tint-teal); }
 .projeto-more .atlas-grid { margin-top: 2rem; }
 
+/* ---------- Cruzamento solução x setor ---------- */
+.cruz { margin-bottom: clamp(3.5rem, 7vw, 5.5rem); scroll-margin-top: 100px; }
+.cruz__lede { max-width: 68ch; margin: 1rem 0 1.8rem; color: var(--ink-60); font-size: 1.05rem; line-height: 1.6; }
+.cruz__table { width: calc(100% + 10px); table-layout: fixed; border-collapse: separate; border-spacing: 5px; margin: 0 -5px; }
+.cruz__table th { font-weight: 600; font-size: 0.9rem; line-height: 1.25; text-align: center; padding: 0; }
+.cruz__table thead th { vertical-align: bottom; height: 52px; }
+.cruz__table th:first-child { width: 212px; text-align: left; }
+.cruz__corner, .cruz__table tfoot th { color: var(--ink-60); font-weight: 400; }
+.cruz__table thead .cruz__corner, .cruz__table thead .cruz__sum { padding-bottom: 0.5rem; }
+.cruz__table button { font: inherit; color: var(--ink); background: none; border: 0; border-radius: 10px; cursor: pointer; width: 100%; }
+.cruz__table thead button { padding: 0.5rem 0.2rem; }
+.cruz__table tbody th button { display: flex; align-items: center; gap: 0.6rem; min-height: 62px; padding: 0.3rem 0.5rem 0.3rem 0; text-align: left; }
+.cruz__table th button i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--lv); }
+.cruz__table th button:hover span, .cruz__table th button[aria-pressed="true"] span { text-decoration: underline; text-underline-offset: 4px; }
+.cruz__table tbody td { height: 62px; padding: 0; border-radius: 10px; background: rgba(18,56,64,0.045); text-align: center; }
+.cruz__table tbody td button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; height: 62px; background: color-mix(in srgb, var(--lv) var(--n), var(--white)); transition: box-shadow 0.2s; }
+.cruz__table tbody td b { font-size: 1.3rem; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cruz__table td button:hover { box-shadow: 0 0 0 2px var(--ink-40); }
+.cruz__table td button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+.cruz__marks { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; padding: 0 0.3rem; }
+.cz { display: inline-block; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink); }
+.cz--operando { background: var(--ink); }
+.cz--em_construcao { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
+.cruz__sum { width: 64px; }
+.cruz__table tbody .cruz__sum, .cruz__table tfoot td { background: none; color: var(--ink-60); text-align: center; font-variant-numeric: tabular-nums; }
+.cruz__legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 1.1rem; font-size: 0.9rem; color: var(--ink-60); }
+.cruz__legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.cruz__legend b { font-weight: 400; }
+.cruz__legend .cz { width: 10px; height: 10px; }
+.cruz__note { margin-top: 0.5rem; font-size: 0.9rem; color: var(--ink-60); }
+
 /* ---------- Lista ---------- */
+#listaTopo { scroll-margin-top: 100px; }
+.atlas-count .atlas-link { color: var(--ink); margin-left: 0.7rem; }
 .atlas-list { background: var(--paper); }
 .atlas-list__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.6rem 2rem; }
 .atlas-tools { display: flex; flex-wrap: wrap; gap: 0.6rem; }
@@ -333,6 +366,20 @@ a.atlas-btn { display: inline-block; text-align: center; }
   .atlas-leader__media .atlas-media { position: relative; aspect-ratio: 16 / 9; }
   .atlas-leader__media .atlas-photo-credit { position: static; }
   .projeto__side { position: static; }
+  .cruz__table th:first-child { width: 150px; }
+  .cruz__table th { font-size: 0.82rem; }
+}
+@media (max-width: 760px) {
+  .cruz__table { border-spacing: 3px; margin-inline: -3px; width: calc(100% + 6px); }
+  .cruz__table th:first-child { width: 31%; }
+  .cruz__table .cruz__sum { display: none; }
+  .cruz__table thead button { display: flex; align-items: center; justify-content: flex-start; padding: 0.4rem 0; height: 168px; writing-mode: vertical-rl; transform: rotate(180deg); }
+  .cruz__table tbody th button { gap: 0.4rem; min-height: 50px; padding-right: 0; }
+  .cruz__table tbody td, .cruz__table tbody td button { height: 50px; border-radius: 7px; }
+  .cruz__table tbody td button { padding: 0; }
+  .cruz__table tbody td b { font-size: 1.1rem; }
+  .cruz__marks { gap: 2px; padding: 0; }
+  .cruz__marks .cz { width: 6px; height: 6px; border-width: 1px; }
 }
 @media (max-width: 560px) {
   .atlas-hero, .projeto-hero { padding-top: 6.5rem; padding-bottom: 1.6rem; }

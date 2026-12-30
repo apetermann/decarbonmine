@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=406b5f4d" />
-  <link rel="stylesheet" href="atlas.css?v=3c9b5dd0" />
+  <link rel="stylesheet" href="atlas.css?v=8f363ec9" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo" data-i18n="a11y.skip">Pular para o conteúdo</a>
@@ -118,7 +118,15 @@
     <section class="section atlas-list" id="projetos">
       <div class="container">
         <article class="atlas-leader" id="atlasLeader" hidden></article>
-        <div class="atlas-list__head">
+        <!-- Mapa tipo de solução x setor: montado por atlas.js a partir de atlas/projetos.json -->
+        <section class="cruz" id="cruzamento" aria-labelledby="cruzTitulo">
+          <h2 class="section__title" id="cruzTitulo" data-i18n-html="atlas.x_title">Que solução, em <em>que setor</em></h2>
+          <p class="cruz__lede" id="cruzLede"></p>
+          <div id="cruzTabela"></div>
+          <p class="cruz__legend"><span><i class="cz cz--operando"></i><b data-i18n="atlas.s_operando">Em operação</b></span><span><i class="cz cz--em_construcao"></i><b data-i18n="atlas.s_em_construcao">Em construção</b></span><span><i class="cz cz--anunciado"></i><b data-i18n="atlas.s_anunciado">Anunciado</b></span></p>
+          <p class="cruz__note" data-i18n="atlas.x_note">Espaço vazio quer dizer que ainda não registramos projeto ali. Não quer dizer que não exista.</p>
+        </section>
+        <div class="atlas-list__head" id="listaTopo">
           <h2 class="section__title" data-i18n-html="atlas.list_title">Todos os <em>projetos</em></h2>
           <div class="atlas-tools">
             <label><span class="sr-only" data-i18n="atlas.search">Buscar</span><input type="search" id="atlasSearch" data-i18n-attr="placeholder:atlas.search_ph" placeholder="Empresa, país ou tema" /></label>
@@ -140,7 +148,7 @@
           <div><h3 data-i18n="atlas.m2_h">Nota de governança</h3><p data-i18n="atlas.m2">Soma de cinco critérios de 0 a 10: impacto, custo, maturidade, transferibilidade e novidade. É uma leitura comparativa, não uma medida física.</p></div>
           <div><h3 data-i18n="atlas.m3_h">Eleição do mês</h3><p data-i18n="atlas.m3">Concorrem projetos com número de emissão declarado. Fica na frente quem tem a maior nota e, no empate, a maior redução. Anúncio sem investimento fechado aparece no mapa, mas fica fora da eleição.</p></div>
         </div>
-        <p class="atlas-credit" data-i18n="atlas.credit">Posições aproximadas, por município ou região. Mapa: Natural Earth. Fotos: Wikimedia Commons, com autor e licença em cada imagem; onde não há foto livre, usamos ilustração da alavanca.</p>
+        <p class="atlas-credit" data-i18n="atlas.credit">Posições aproximadas, por município ou região. Mapa: Natural Earth. Fotos: Wikimedia Commons, com autor e licença em cada imagem; onde não há foto livre, mostramos o mapa do local.</p>
       </div>
     </section>
 
@@ -178,10 +186,10 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=a9450855"></script>
+  <script src="i18n.js?v=7a192462"></script>
   <script src="script.js?v=f41ec5b7"></script>
   <script src="atlas-base.js?v=9381f2ff"></script>
-  <script src="atlas.js?v=63797e52"></script>
+  <script src="atlas.js?v=4289910c"></script>
   <script src="atlas-porques.js?v=1f474517"></script>
   <script src="analytics.js?v=fb978070"></script>
 </body>
