@@ -3,6 +3,7 @@
    Cada projeto fica perto das condições em que se apoia, e não do
    país onde está. O visitante marca o que a operação dele tem.
    Dados em atlas/condicoes.json; textos em i18n.js (atlas.w_*, atlas.c_*).
+   Projeto sem registro em condicoes.json não aparece neste mapa.
    ============================================================ */
 (function () {
   "use strict";
