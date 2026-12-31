@@ -1,5 +1,5 @@
 {
- "atualizadoEm": "2026-12-30",
+ "atualizadoEm": "2026-12-31",
  "projetos": [
   {
    "id": "holcim-cizkovice",
@@ -794,6 +794,70 @@
    "lat": -23.0,
    "lon": -46.84,
    "incluidoEm": "2026-12-30"
+  },
+  {
+   "id": "vale-carajas",
+   "titulo": "Caminhões de 320 t recebem energia em movimento em Carajás (teste de até 12 meses)",
+   "empresa": "Vale / Caterpillar / Sotreq",
+   "pais": "Brasil",
+   "regiao": "América Latina",
+   "setor": "mineracao",
+   "alavanca": "eletrificacao",
+   "status": "operando",
+   "tco2e": null,
+   "investimento": "Não divulgado; contrato confidencial entre Vale, Caterpillar e Sotreq",
+   "fonte": "Brasil Mineral, início dos testes em Carajás: confirma trilho de 500 m, rampa de 10%, até três Cat 794 AC, velocidade nos primeiros 15 dias, simulação de diesel e prazo de até 12 meses",
+   "fonteUrl": "https://brasilmineral.com.br/noticias/vale-comeca-testes-de-sistema-inedito-para-alimentar-caminhoes-em-movimento-em-carajas",
+   "fonteData": "2026-12-10",
+   "capacidade": "Em teste de campo desde dezembro de 2026: trilho eletrificado de 500 m em rampa de 10%, para até três caminhões Cat 794 AC ao mesmo tempo. Nos primeiros 15 dias, a Vale informou velocidade média mais de 50% maior na subida carregada. A redução de diesel ainda não foi medida: simulações da Caterpillar indicam mais de 50% com o caminhão conectado. Primeiros dados consolidados previstos para meados de 2027",
+   "transferibilidade": "Mina a céu aberto com rampas longas e fixas, frota diesel-elétrica e rede elétrica com folga para a carga da subida. O teste em Carajás ainda precisa mostrar o desempenho sob chuva intensa e o efeito na rede com um, dois e três caminhões",
+   "elegivel": false,
+   "nota": 33,
+   "fontesExtra": [
+    [
+     "Caterpillar, comunicado de 09/12/2026: confirma o teste em andamento e a participação da Sotreq",
+     "https://www.cat.com/en_US/news/machine-press-releases/vale-and-caterpillar-advance-mine-electrification-with-dynamic-energy-transfer-trial.html"
+    ],
+    [
+     "InfoMoney (conteúdo patrocinado pela Vale), 09/12/2026: confirma Serra Norte, início em dezembro e duração de até 12 meses",
+     "https://www.infomoney.com.br/mercados/caminhoes-de-mineracao-testam-sistema-que-fornece-energia-eletrica-em-movimento/"
+    ]
+   ],
+   "local": "Mina de Serra Norte, Parauapebas, Pará",
+   "paisIso": 76,
+   "lat": -6.07,
+   "lon": -49.9,
+   "incluidoEm": "2026-12-31"
+  },
+  {
+   "id": "gold-fields-agnew",
+   "titulo": "Mina isolada com microrrede eólica-solar-bateria: 46,4 mil tCO2/ano evitadas (projetado)",
+   "empresa": "Gold Fields / EDL",
+   "pais": "Austrália",
+   "regiao": "Oceania",
+   "setor": "mineracao",
+   "alavanca": "eletrificacao",
+   "status": "operando",
+   "tco2e": 46400,
+   "investimento": "A$ 112 milhões, com A$ 13,5 milhões da ARENA; EDL projeta, constrói e opera por 10 anos",
+   "fonte": "Cummins/EDL, microrrede híbrida de Agnew: confirma 56 MW, >50% renovável e 46.400 tCO2 no primeiro ano (projetado)",
+   "fonteUrl": "https://www.cummins.com/en-na/news/2020/07/01/australias-landmark-hybrid-renewable-energy-microgrid-complemented-thermal-power",
+   "fonteData": "2020-07-01",
+   "capacidade": "Microrrede híbrida de 56 MW: 18 MW eólicos, 4 MW solares, bateria 13 MW/4 MWh e 21 MW a gás/diesel de reserva; 50 a 60% renovável em média, até 85% em condições favoráveis; em operação desde mai/2020. Emissão projetada (ARENA projeta ~40 mil tCO2e/ano)",
+   "transferibilidade": "Mina isolada da rede com diesel/gás caro: eólica+solar+bateria com reserva térmica e energia como serviço (IPP) cortam combustível sem risco operacional para a mineradora; condições são recurso renovável, vida útil restante e contrato longo.",
+   "elegivel": true,
+   "nota": 37,
+   "fontesExtra": [
+    [
+     "ARENA, Agnew Renewable Energy Microgrid: componentes e ~40 mil tCO2e/ano projetadas",
+     "https://arena.gov.au/projects/agnew-renewable-energy-microgrid/"
+    ]
+   ],
+   "local": "Agnew (perto de Leinster), Austrália Ocidental",
+   "paisIso": 36,
+   "lat": -28.01,
+   "lon": 120.51,
+   "incluidoEm": "2026-12-31"
   }
  ]
 }
