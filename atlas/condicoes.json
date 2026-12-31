@@ -139,6 +139,11 @@
   "comgas-beiersdorf": {
    "gas": "biometano injetado na rede",
    "regra": "Desenho regulatório"
+  },
+  "gold-fields-agnew": {
+   "cliente": "contrato longo",
+   "diesel": "diesel/gás caro",
+   "apoio": "A$ 13,5 milhões da ARENA"
   }
  }
 }

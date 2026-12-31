@@ -319,5 +319,32 @@
    "Agência iNFRA, Comgás-Beiersdorf agreement (boiler and use of the existing grid)",
    "Brasil Inovador, biomethane at Beiersdorf in Itatiba (no interconnection works or boiler changes)"
   ]
+ },
+ "vale-carajas": {
+  "base": "37ca4d8",
+  "titulo": "320 t trucks receive power on the move at Carajás (trial of up to 12 months)",
+  "pais": "Brazil",
+  "local": "Serra Norte mine, Parauapebas, Pará",
+  "investimento": "Not disclosed; confidential contract between Vale, Caterpillar and Sotreq",
+  "capacidade": "In field trial since December 2026: 500 m electrified rail on a 10% ramp, for up to three Cat 794 AC trucks at the same time. In the first 15 days, Vale reported average speed more than 50% higher on the loaded climb. The diesel reduction has not been measured yet: Caterpillar simulations indicate more than 50% with the truck connected. First consolidated data expected in mid-2027",
+  "transferibilidade": "Open-pit mine with long, fixed ramps, a diesel-electric fleet and a power grid with headroom for the uphill load. The Carajás trial still has to show performance under heavy rain and the effect on the grid with one, two and three trucks",
+  "fonte": "Brasil Mineral, start of trials at Carajás: confirms 500 m rail, 10% ramp, up to three Cat 794 AC, speed in the first 15 days, diesel simulation and duration of up to 12 months",
+  "fontesExtra": [
+   "Caterpillar, release of 9 December 2026: confirms the trial under way and Sotreq's participation",
+   "InfoMoney (content sponsored by Vale), 9 December 2026: confirms Serra Norte, start in December and duration of up to 12 months"
+  ]
+ },
+ "gold-fields-agnew": {
+  "base": "be64e096",
+  "titulo": "Off-grid mine with a wind-solar-battery microgrid: 46,400 tCO2/year avoided (projected)",
+  "pais": "Australia",
+  "local": "Agnew (near Leinster), Western Australia",
+  "investimento": "A$112 million, of which A$13.5 million from ARENA; EDL designs, builds and operates for 10 years",
+  "capacidade": "56 MW hybrid microgrid: 18 MW wind, 4 MW solar, 13 MW/4 MWh battery and 21 MW of gas/diesel backup; 50 to 60% renewable on average, up to 85% in favourable conditions; in operation since May 2020. Projected emissions figure (ARENA projects ~40,000 tCO2e/year)",
+  "transferibilidade": "Off-grid mine with expensive diesel/gas: wind + solar + battery with thermal backup and energy as a service (IPP) cut fuel without operational risk for the mining company; the conditions are renewable resource, remaining mine life and a long contract.",
+  "fonte": "Cummins/EDL, Agnew hybrid microgrid: confirms 56 MW, >50% renewable and 46,400 tCO2 in the first year (projected)",
+  "fontesExtra": [
+   "ARENA, Agnew Renewable Energy Microgrid: components and ~40,000 tCO2e/year projected"
+  ]
  }
 }
