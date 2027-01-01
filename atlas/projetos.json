@@ -1,5 +1,5 @@
 {
- "atualizadoEm": "2026-12-31",
+ "atualizadoEm": "2027-01-01",
  "projetos": [
   {
    "id": "holcim-cizkovice",
@@ -858,6 +858,31 @@
    "lat": -28.01,
    "lon": 120.51,
    "incluidoEm": "2026-12-31"
+  },
+  {
+   "id": "anglogold-tropicana",
+   "titulo": "Maior microrrede híbrida fora da rede da Austrália: 65 mil tCO2/ano evitadas (projetado)",
+   "empresa": "AngloGold Ashanti Australia (70%) / Regis Resources (30%), com Pacific Energy (BOO)",
+   "pais": "Austrália",
+   "regiao": "Oceania",
+   "setor": "mineracao",
+   "alavanca": "eletrificacao",
+   "status": "operando",
+   "tco2e": 65000,
+   "investimento": "Não divulgado; contrato build-own-operate de 10 anos com a Pacific Energy (capex do IPP)",
+   "fonte": "Pacific Energy, entrega do maior sistema híbrido fora da rede da Austrália em Tropicana: confirma 115 MW, operação comercial em 07/02/2025 e 65 mil tCO2/ano projetadas",
+   "fonteUrl": "https://pacificenergy.com.au/pacific-energy-delivers-australias-largest-off-grid-hybrid-power-system-to-tropicana-gold-mine/",
+   "fonteData": "2025-03-31",
+   "capacidade": "115 MW híbridos: 61 MW renováveis novos (24 MW solares, 4 turbinas eólicas de 6 MW, bateria de 13 MW) + 54 MW a gás existentes; operação comercial desde 07/02/2025; diesel −96% e gás −50% na geração e redução média projetada de 65.000 tCO2/ano ao longo do contrato (projetado)",
+   "transferibilidade": "Mina isolada da rede com diesel/gás caro: solar+eólica+bateria com reserva a gás e energia como serviço cortam combustível sem capex da mineradora; condições são recurso renovável, vida útil restante compatível com contrato longo e carga estável da planta.",
+   "elegivel": true,
+   "nota": 38,
+   "fontesExtra": [],
+   "local": "Shire of Menzies, Austrália Ocidental",
+   "paisIso": 36,
+   "lat": -29.24,
+   "lon": 124.54,
+   "incluidoEm": "2027-01-01"
   }
  ]
 }
