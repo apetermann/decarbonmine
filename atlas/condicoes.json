@@ -144,6 +144,10 @@
    "cliente": "contrato longo",
    "diesel": "diesel/gás caro",
    "apoio": "A$ 13,5 milhões da ARENA"
+  },
+  "anglogold-tropicana": {
+   "cliente": "contrato build-own-operate de 10 anos",
+   "diesel": "diesel/gás caro"
   }
  }
 }
