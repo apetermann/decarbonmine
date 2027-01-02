@@ -357,5 +357,19 @@
   "capacidade": "115 MW hybrid: 61 MW of new renewables (24 MW solar, 4 wind turbines of 6 MW, 13 MW battery) + 54 MW of existing gas; in commercial operation since 7 February 2025; diesel −96% and gas −50% in power generation and a projected average reduction of 65,000 tCO2/year over the contract (projected)",
   "transferibilidade": "Off-grid mine with expensive diesel/gas: solar + wind + battery with gas backup and energy as a service cut fuel without capex for the mining company; the conditions are renewable resource, remaining mine life compatible with a long contract and a stable plant load.",
   "fonte": "Pacific Energy, delivery of Australia's largest off-grid hybrid system at Tropicana: confirms 115 MW, commercial operation on 7 February 2025 and 65,000 tCO2/year projected"
+ },
+ "outokumpu-tornio": {
+  "base": "b3280c84",
+  "titulo": "Biomass biocoke for ferrochrome in Tornio: up to 82,000 tCO2/year (potential)",
+  "pais": "Finland",
+  "local": "Tornio, Lapland",
+  "investimento": "~€30 million",
+  "capacidade": "Biochar processed into biocoke to replace fossil coke as the reductant in ferrochrome production; capacity of 25,000 t/year of biocoke; potential of up to 82,000 tCO2/year at full capacity (projected); production already started at the inauguration in August 2026",
+  "transferibilidade": "Biomass reductant goes into a ferroalloy/ferrochrome furnace without replacing the furnace; the conditions are biochar from forest residue at a competitive price, biocoke quality and the European carbon price. Relevant for ferroalloys and for pelletizing with biocarbon.",
+  "fonte": "Outokumpu, inauguration of the Tornio biocoke plant: confirms production started, ~€30 million and potential of up to 82,000 tCO2/year (projected)",
+  "fontesExtra": [
+   "Outokumpu, investment decision (2023): capacity of 25,000 t/year of biocoke"
+  ],
+  "legenda": "Outokumpu mill in Tornio"
  }
 }

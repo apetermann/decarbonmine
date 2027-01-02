@@ -148,6 +148,10 @@
   "anglogold-tropicana": {
    "cliente": "contrato build-own-operate de 10 anos",
    "diesel": "diesel/gás caro"
+  },
+  "outokumpu-tornio": {
+   "residuo": "biochar de resíduo florestal",
+   "apoio": "preço europeu de carbono"
   }
  }
 }
