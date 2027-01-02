@@ -1,5 +1,5 @@
 {
- "atualizadoEm": "2027-01-01",
+ "atualizadoEm": "2027-01-02",
  "projetos": [
   {
    "id": "holcim-cizkovice",
@@ -883,6 +883,40 @@
    "lat": -29.24,
    "lon": 124.54,
    "incluidoEm": "2027-01-01"
+  },
+  {
+   "id": "outokumpu-tornio",
+   "titulo": "Biocoque de biomassa para ferrocromo em Tornio: até 82 mil tCO2/ano (potencial)",
+   "empresa": "Outokumpu",
+   "pais": "Finlândia",
+   "regiao": "Europa",
+   "setor": "siderurgia",
+   "alavanca": "biomassa",
+   "status": "operando",
+   "tco2e": 82000,
+   "investimento": "~€30 milhões",
+   "fonte": "Outokumpu, inauguração da planta de biocoque de Tornio: confirma produção iniciada, ~€30 milhões e potencial de até 82.000 tCO2/ano (projetado)",
+   "fonteUrl": "https://www.outokumpu.com/en/news/2026/outokumpu-inaugurates-new-agglomeration-plant-for-biocoke-in-tornio-as-part-of-its-climate-targets-3779425",
+   "fonteData": "2026-08-13",
+   "capacidade": "Biochar processado em biocoque para substituir coque fóssil como redutor na produção de ferrocromo; capacidade de 25.000 t/ano de biocoque; potencial de até 82.000 tCO2/ano a plena capacidade (projetado); produção já iniciada na inauguração em ago/2026",
+   "transferibilidade": "Redutor de biomassa entra em forno de ferroliga/ferrocromo sem trocar o forno; condições são biochar de resíduo florestal a preço competitivo, qualidade do biocoque e preço europeu de carbono. Relevante para ferroligas e pelotização com biocarbono.",
+   "elegivel": true,
+   "nota": 38,
+   "fontesExtra": [
+    [
+     "Outokumpu, decisão de investimento (2023): capacidade de 25.000 t/ano de biocoque",
+     "https://www.outokumpu.com/en/news/2023/outokumpu-invests-in-a-pelletizing-plant-for-biocoke-in-tornio,-finland-to-accelerate-the-reduction-of-direct-emissions-3375120"
+    ]
+   ],
+   "local": "Tornio, Lapônia",
+   "paisIso": 246,
+   "lat": 65.77,
+   "lon": 24.18,
+   "incluidoEm": "2027-01-02",
+   "foto": {
+    "commons": "Outokumpu mill in Tornio 20121015.jpg",
+    "legenda": "Usina da Outokumpu em Tornio"
+   }
   }
  ]
 }
